@@ -19,18 +19,93 @@ function renderParagraphs(text) {
   return lines.map(line => `<p>${escapeHtml(line).replace(/\n/g, '<br>')}</p>`).join('\n        ');
 }
 
+function formatPageLabel(page) {
+  if (!page) return '';
+  const value = String(page).trim();
+  if (!value) return '';
+  return /^(第|p\.|pp\.)/i.test(value) ? value : `第 ${value} 页`;
+}
+
 function renderQuoteSource(note) {
   const book = note.book ? String(note.book).trim() : '';
   const author = note.author ? String(note.author).trim() : '';
-  const page = note.page ? String(note.page).trim() : '';
-  if (!book && !author && !page) return '';
+  const pageLabel = formatPageLabel(note.page);
+  if (!book && !author && !pageLabel) return '';
 
   const title = book ? (/^《.*》$/.test(book) ? book : `《${book}》`) : '';
-  const pageLabel = page
-    ? (/^(第|p\.|pp\.)/i.test(page) ? page : `第 ${page} 页`)
-    : '';
-
   return `<p class="life-stream-cite">——${escapeHtml([title, author, pageLabel].filter(Boolean).join('，'))}</p>`;
+}
+
+function buildDoubanText(note) {
+  const text = note.text ? String(note.text).trim() : '';
+  const book = note.book ? String(note.book).trim() : '';
+  const author = note.author ? String(note.author).trim() : '';
+  const title = book ? (/^《.*》$/.test(book) ? book : `《${book}》`) : '';
+  const source = [title, author, formatPageLabel(note.page)].filter(Boolean).join(' ');
+  return [text, source ? `——${source}` : ''].filter(Boolean).join('\n');
+}
+
+function attributeValue(value) {
+  return escapeHtml(String(value).replace(/\r\n?/g, '\n')).replace(/\n/g, '&#10;');
+}
+
+function renderCopyButton(note, category) {
+  if (!note.book && category !== 'reading') return '';
+  const copyText = buildDoubanText(note);
+  if (!copyText) return '';
+
+  return `<button type="button" class="life-quote-copy" data-copy="${attributeValue(copyText)}" aria-label="复制为豆瓣格式">复制为豆瓣格式</button>`;
+}
+
+function renderCopyScript() {
+  return `<script>
+  (() => {
+    const COPY_LABEL = '复制为豆瓣格式';
+    const COPIED_LABEL = '已复制';
+    const FAILED_LABEL = '复制失败';
+
+    const fallbackCopy = (value) => {
+      const area = document.createElement('textarea');
+      area.value = value;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-9999px';
+      document.body.appendChild(area);
+      area.select();
+      area.setSelectionRange(0, area.value.length);
+      const copied = document.execCommand('copy');
+      document.body.removeChild(area);
+      return copied;
+    };
+
+    document.addEventListener('click', async (event) => {
+      const target = event.target;
+      const button = target && target.closest ? target.closest('.life-quote-copy') : null;
+      if (!button) return;
+
+      const value = button.dataset.copy || '';
+      if (!value) return;
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        }
+      } catch (error) {
+        copied = false;
+      }
+      if (!copied) copied = fallbackCopy(value);
+
+      button.textContent = copied ? COPIED_LABEL : FAILED_LABEL;
+      button.classList.toggle('is-copied', copied);
+      setTimeout(() => {
+        button.textContent = COPY_LABEL;
+        button.classList.remove('is-copied');
+      }, 1600);
+    });
+  })();
+  </script>`;
 }
 
 function generateNoteCard(note) {
@@ -74,6 +149,12 @@ function generateNoteCard(note) {
 
   const tags = Array.isArray(note.tags) ? note.tags : [];
   const tagsHtml = tags.map(tag => `<span class="life-stream-tag">#${escapeHtml(tag)}</span>`).join('\n          ');
+  const copyButtonHtml = renderCopyButton(note, category);
+  const footerHtml = (tags.length > 0 || copyButtonHtml) ? `
+      <footer class="life-stream-footer">
+        ${tags.length > 0 ? `<div class="life-stream-tags">\n          ${tagsHtml}\n        </div>` : ''}
+        ${copyButtonHtml}
+      </footer>` : '';
 
   return `
     <!-- 手记卡片: ${escapeHtml(note.id || date)} -->
@@ -96,12 +177,7 @@ function generateNoteCard(note) {
         ${quoteHtml}${mediaHtml}${articleHtml}
       </div>
 
-      ${tags.length > 0 ? `
-      <footer class="life-stream-footer">
-        <div class="life-stream-tags">
-          ${tagsHtml}
-        </div>
-      </footer>` : ''}
+      ${footerHtml}
     </article>`;
 }
 
@@ -119,12 +195,13 @@ hexo.extend.filter.register('after_render:html', function(html, locals) {
     const notes = yaml.load(rawYaml) || [];
 
     const cardsHtml = notes.map(generateNoteCard).join('\n');
+    const copyScript = renderCopyScript();
     const totalCount = notes.length;
 
     // Replace the stream container contents
     html = html.replace(
       /(<div class="life-stream-container" id="life-stream">)[\s\S]*?(<\/div>\s*<\/div>\s*<script>)/,
-      (match, containerOpen) => `${containerOpen}\n${cardsHtml}\n  </div>\n</div>\n<script>`
+      (match, containerOpen) => `${containerOpen}\n${cardsHtml}\n${copyScript}\n  </div>\n</div>\n<script>`
     );
 
     // Update count in chips

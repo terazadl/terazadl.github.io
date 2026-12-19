@@ -70,8 +70,8 @@ function renderNotes(notes) {
   return captured.fn(pageHtml, { path: 'life/index.html' });
 }
 
-const oldNote = {
-  id: 'old-note',
+const oldObservationNote = {
+  id: 'old-observation-note',
   date: '2026-12-18',
   category: 'observation',
   badge: '日常观察',
@@ -79,7 +79,16 @@ const oldNote = {
   tags: ['日常']
 };
 
-check('quote fields render blockquote and citation', () => {
+const oldReadingNote = {
+  id: 'old-reading-note',
+  date: '2026-12-17',
+  category: 'reading',
+  badge: '读书思考',
+  text: '旧读书手记正文',
+  tags: ['读书思考']
+};
+
+check('quote fields render blockquote, citation, and copy buttons', () => {
   const html = renderNotes([
     {
       id: 'quote-note',
@@ -92,17 +101,26 @@ check('quote fields render blockquote and citation', () => {
       page: '12',
       tags: ['摘句']
     },
-    oldNote
+    oldObservationNote,
+    oldReadingNote
   ]);
 
   assert.strictEqual((html.match(/life-stream-quote/g) || []).length, 1, 'exactly one quote block');
   assert.ok(html.includes('——《测试书名》，测试作者，第 12 页'), 'citation rendered');
+  assert.strictEqual((html.match(/class="life-quote-copy"/g) || []).length, 2, 'quote and reading notes get buttons');
+  assert.ok(
+    html.includes('data-copy="第一段&#10;&#10;第二段&#10;——《测试书名》 测试作者 第 12 页"'),
+    'copy text includes sentence, book, author, and page'
+  );
+  assert.ok(html.includes('data-copy="旧读书手记正文"'), 'reading note without book copies just the sentence');
 });
 
 check('existing notes without quote fields stay plain text', () => {
-  const html = renderNotes([oldNote]);
-  assert.ok(!html.includes('life-stream-quote'), 'old note is not a blockquote');
-  assert.ok(html.includes('旧手记正文'), 'old note text still renders');
+  const html = renderNotes([oldObservationNote, oldReadingNote]);
+  assert.ok(!html.includes('life-stream-quote'), 'old notes are not blockquotes');
+  assert.ok(html.includes('旧手记正文'), 'old observation text still renders');
+  assert.ok(html.includes('旧读书手记正文'), 'old reading text still renders');
+  assert.strictEqual((html.match(/class="life-quote-copy"/g) || []).length, 1, 'only the reading note gets a button');
 });
 
 check('page formats and html escaping', () => {
@@ -122,16 +140,47 @@ check('page formats and html escaping', () => {
   assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'), 'text escaped');
   assert.ok(html.includes('《&lt;危险书名&gt;》'), 'book escaped');
   assert.ok(html.includes('第 12 页'), 'page kept as written');
+  assert.ok(
+    html.includes('data-copy="引文 &lt;script&gt;alert(1)&lt;/script&gt;&#10;——《&lt;危险书名&gt;》 某人 第 12 页"'),
+    'copy text escaped and page kept'
+  );
   assert.ok(!html.includes('<script>alert(1)</script>'), 'raw script not emitted');
 });
 
+check('copy text omits missing fields without empty brackets', () => {
+  const readingOnly = renderNotes([
+    { id: 'reading-only', date: '2026-12-19', category: 'reading', text: '只有句子' }
+  ]);
+  assert.ok(readingOnly.includes('data-copy="只有句子"'), 'sentence only');
+  assert.ok(!readingOnly.includes('——'), 'no attribution separator');
+  assert.ok(!readingOnly.includes('《'), 'no empty book brackets');
+
+  const authorPage = renderNotes([
+    { id: 'author-page', date: '2026-12-19', category: 'reading', text: '句子', author: '作者', page: '12' }
+  ]);
+  assert.ok(authorPage.includes('data-copy="句子&#10;——作者 第 12 页"'), 'author and page without book');
+  assert.ok(!authorPage.includes('《'), 'no empty book brackets');
+});
+
 check('page labels p. and pp. are kept', () => {
-  const html = renderNotes([
-    { id: 'p-note', date: '2026-12-19', text: '引文', book: '书名', page: 'p. 12' },
+  const pNote = renderNotes([
+    { id: 'p-note', date: '2026-12-19', text: '引文', book: '书名', page: 'p. 12' }
+  ]);
+  assert.ok(pNote.includes('data-copy="引文&#10;——《书名》 p. 12"'), 'p. label kept');
+
+  const ppNote = renderNotes([
     { id: 'pp-note', date: '2026-12-18', text: '引文', book: '书名', page: 'pp. 12–15' }
   ]);
-  assert.ok(html.includes('p. 12'), 'p. label kept');
-  assert.ok(html.includes('pp. 12–15'), 'pp. label kept');
+  assert.ok(ppNote.includes('data-copy="引文&#10;——《书名》 pp. 12–15"'), 'pp. label kept');
+});
+
+check('copy script works on mobile and gives feedback', () => {
+  const html = renderNotes([oldReadingNote]);
+  assert.ok(html.includes('navigator.clipboard'), 'clipboard API used');
+  assert.ok(html.includes("document.execCommand('copy')"), 'execCommand fallback present');
+  assert.ok(html.includes('已复制'), 'success feedback present');
+  assert.ok(html.includes('复制失败'), 'failure feedback present');
+  assert.ok(html.includes('1600'), 'feedback resets after a short delay');
 });
 
 // ---------------------------------------------------------------------------
@@ -183,7 +232,18 @@ check('add-note.js keeps the old default behavior', () => {
 });
 
 // ---------------------------------------------------------------------------
-// 3. Workflow: inputs must go through env, and runs must serialize.
+// 3. Compiled CSS: the copy button must not fall back to browser defaults.
+// ---------------------------------------------------------------------------
+check('copy button styles are compiled', () => {
+  const cssPath = path.join(repoRoot, 'public', 'css', 'main.css');
+  assert.ok(fs.existsSync(cssPath), 'public/css/main.css exists (run hexo generate first)');
+  const css = fs.readFileSync(cssPath, 'utf8');
+  assert.ok(css.includes('.life-quote-copy'), 'copy button styles compiled');
+  assert.ok(css.includes('.life-stream-footer'), 'footer styles compiled');
+});
+
+// ---------------------------------------------------------------------------
+// 4. Workflow: inputs must go through env, and runs must serialize.
 // ---------------------------------------------------------------------------
 check('publish-note workflow passes inputs through env', () => {
   const workflowPath = path.join(repoRoot, '.github', 'workflows', 'publish-note.yml');
