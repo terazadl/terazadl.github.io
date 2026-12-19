@@ -231,6 +231,18 @@ check('add-note.js keeps the old default behavior', () => {
   assert.ok(!Object.prototype.hasOwnProperty.call(note, 'page'), 'no page field');
 });
 
+check('add-note.js infers 摘句 when quote fields are present and badge is empty', () => {
+  const note = runAddNote(['引文', '--book', '书名']);
+  assert.strictEqual(note.category, 'reading');
+  assert.strictEqual(note.badge, '摘句');
+  assert.deepStrictEqual(note.tags, ['摘句']);
+});
+
+check('add-note.js accepts text starting with a hyphen via --text', () => {
+  const note = runAddNote(['--text', '-以连字符开头的引文']);
+  assert.strictEqual(note.text, '-以连字符开头的引文');
+});
+
 // ---------------------------------------------------------------------------
 // 3. Compiled CSS: the copy button must not fall back to browser defaults.
 // ---------------------------------------------------------------------------
@@ -258,6 +270,8 @@ check('publish-note workflow passes inputs through env', () => {
   assert.ok(workflow.concurrency, 'concurrency block present');
   assert.ok(String(workflow.concurrency.group).includes('publish-note'), 'concurrency group names the workflow');
   assert.strictEqual(workflow.concurrency['cancel-in-progress'], false, 'runs queue instead of cancelling');
+  assert.strictEqual(workflow.concurrency.queue, 'max', 'up to 100 pending runs wait instead of replacing one');
+  assert.strictEqual(inputs.badge.default, '', 'empty badge lets add-note infer the badge');
 
   const step = workflow.jobs.publish.steps.find((item) => item.name === 'Add Note to source/_data/notes.yml');
   assert.ok(step, 'add-note step present');
@@ -265,7 +279,7 @@ check('publish-note workflow passes inputs through env', () => {
   ['NOTE_LOCATION', 'NOTE_BADGE', 'NOTE_TAGS', 'NOTE_BOOK', 'NOTE_AUTHOR', 'NOTE_PAGE'].forEach((name) => {
     assert.ok(step.env[name] !== undefined, `${name} is set through env`);
   });
-  assert.ok(step.run.includes('"$NOTE_TEXT"'), 'shell uses the quoted env variable');
+  assert.ok(step.run.includes('--text "$NOTE_TEXT"'), 'shell uses the quoted env variable');
   assert.ok(!step.run.includes('${{ inputs.'), 'run script does not interpolate inputs directly');
 });
 

@@ -13,9 +13,9 @@ on:
         default: "东京"
         type: string
       badge:
-        description: "徽章分类"
+        description: "徽章分类（留空时：有摘句字段用「摘句」，否则「日常观察」）"
         required: false
-        default: "日常观察"
+        default: ""
         type: string
       tags:
         description: "标签"
@@ -41,6 +41,7 @@ on:
 concurrency:
   group: publish-note-${{ github.ref }}
   cancel-in-progress: false
+  queue: max
 
 permissions:
   contents: write
@@ -79,7 +80,7 @@ jobs:
           NOTE_AUTHOR: ${{ inputs.author }}
           NOTE_PAGE: ${{ inputs.page }}
         run: |
-          node scripts/add-note.js "$NOTE_TEXT" \
+          node scripts/add-note.js --text "$NOTE_TEXT" \
             --location "$NOTE_LOCATION" \
             --badge "$NOTE_BADGE" \
             --tags "$NOTE_TAGS" \

@@ -66,6 +66,7 @@ function printHelp() {
    npm run note -- "<手记内容>" [选项]
 
 选项:
+   --text           手记正文（推荐给脚本/工作流使用，正文可以以 - 开头）
    -l, --location   地点标尺 (默认: "东京")
    -t, --tags       逗号分隔的标签 (例如: "观影,随想")
    -c, --category   分类 (observation 或 reading，默认: observation)
@@ -330,7 +331,9 @@ async function main() {
 
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
-    if (arg === '-l' || arg === '--location') {
+    if (arg === '--text') {
+      text = args[++i] || '';
+    } else if (arg === '-l' || arg === '--location') {
       location = args[++i];
     } else if (arg === '-t' || arg === '--tags') {
       tags = (args[++i] || '').split(/[,，]/).map(s => s.trim()).filter(Boolean);
