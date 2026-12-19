@@ -70,6 +70,9 @@ function printHelp() {
    -t, --tags       逗号分隔的标签 (例如: "观影,随想")
    -c, --category   分类 (observation 或 reading，默认: observation)
    -b, --badge      徽章文字 (例如: "观影随想"、"日常观察"、"读书思考")
+   --book           摘句书名 (可选，渲染在引文下方)
+   --author         摘句作者 (可选)
+   --page           摘句页码/出处 (可选，例如 "12" 或 "第 12 页")
    -p, --photo      本地随手拍照片路径 (将自动复制并引用)
    --deploy         生成后立即提交 git 并发布到 GitHub Pages 线上
    --no-build       仅写入 notes.yml 数据，不触发 hexo generate
@@ -179,7 +182,7 @@ async function runInteractive() {
   });
 }
 
-async function publishNote({ text, location, category, badge, tags, photoPath, shouldBuild, shouldDeploy }) {
+async function publishNote({ text, location, category, badge, tags, photoPath, book, author, page, shouldBuild, shouldDeploy }) {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -219,9 +222,12 @@ async function publishNote({ text, location, category, badge, tags, photoPath, s
     location,
     category,
     badge,
-    text,
-    tags
+    text
   };
+  if (book) newNote.book = book;
+  if (author) newNote.author = author;
+  if (page) newNote.page = page;
+  newNote.tags = tags;
   if (finalImageUrl) newNote.image = finalImageUrl;
 
   // Prepend to top
@@ -229,7 +235,7 @@ async function publishNote({ text, location, category, badge, tags, photoPath, s
   const dumpedYaml = yaml.dump(notes, { lineWidth: -1, quotingType: '"' });
   fs.writeFileSync(
     notesFile,
-    `# 生活手记与自留地数据源 (Life Stream Notes)\n# 自动按顺序在 /life/ 页面展示，最新的一条排在最前面\n\n${dumpedYaml}`,
+    `# 生活手记与自留地数据源 (Life Stream Notes)\n# 自动按顺序在 /life/ 页面展示，最新的一条排在最前面\n# 可选摘句字段: book（书名）、author（作者）、page（页码/出处）\n\n${dumpedYaml}`,
     'utf8'
   );
 
@@ -315,6 +321,9 @@ async function main() {
   let category = 'observation';
   let badge = '';
   let tags = [];
+  let book = '';
+  let author = '';
+  let page = '';
   let photoPath = '';
   let shouldBuild = true;
   let shouldDeploy = false;
@@ -328,7 +337,13 @@ async function main() {
     } else if (arg === '-c' || arg === '--category') {
       category = args[++i] || 'observation';
     } else if (arg === '-b' || arg === '--badge') {
-      badge = args[++i];
+      badge = args[++i] || '';
+    } else if (arg === '--book') {
+      book = args[++i] || '';
+    } else if (arg === '--author') {
+      author = args[++i] || '';
+    } else if (arg === '--page') {
+      page = args[++i] || '';
     } else if (arg === '-p' || arg === '--photo' || arg === '--image') {
       photoPath = sanitizePath(args[++i]);
     } else if (arg === '--deploy') {
@@ -345,16 +360,23 @@ async function main() {
     process.exit(1);
   }
 
+  const hasQuoteSource = Boolean(book || author || page);
+  if (hasQuoteSource) {
+    category = 'reading';
+  }
+
   if (badge) {
     if (badge === '读书思考' || badge.includes('读') || badge.includes('书')) {
       category = 'reading';
     }
   } else {
-    badge = category === 'reading' ? '读书思考' : '日常观察';
+    badge = hasQuoteSource ? '摘句' : (category === 'reading' ? '读书思考' : '日常观察');
   }
 
   if (tags.length === 0) {
-    tags = category === 'reading' ? ['读书思考'] : ['日常观察'];
+    tags = hasQuoteSource
+      ? ['摘句']
+      : (category === 'reading' ? ['读书思考'] : ['日常观察']);
   }
 
   await publishNote({
@@ -363,6 +385,9 @@ async function main() {
     category,
     badge,
     tags,
+    book,
+    author,
+    page,
     photoPath,
     shouldBuild,
     shouldDeploy

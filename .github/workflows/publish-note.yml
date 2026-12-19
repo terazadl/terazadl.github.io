@@ -22,6 +22,25 @@ on:
         required: false
         default: "日常"
         type: string
+      book:
+        description: "摘句书名（可选）"
+        required: false
+        default: ""
+        type: string
+      author:
+        description: "摘句作者（可选）"
+        required: false
+        default: ""
+        type: string
+      page:
+        description: "摘句页码或出处（可选，例如 12 或 第 12 页）"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: publish-note-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -51,8 +70,23 @@ jobs:
         run: npm install
 
       - name: Add Note to source/_data/notes.yml
+        env:
+          NOTE_TEXT: ${{ inputs.text }}
+          NOTE_LOCATION: ${{ inputs.location }}
+          NOTE_BADGE: ${{ inputs.badge }}
+          NOTE_TAGS: ${{ inputs.tags }}
+          NOTE_BOOK: ${{ inputs.book }}
+          NOTE_AUTHOR: ${{ inputs.author }}
+          NOTE_PAGE: ${{ inputs.page }}
         run: |
-          node scripts/add-note.js "${{ inputs.text }}" -l "${{ inputs.location }}" -b "${{ inputs.badge }}" -t "${{ inputs.tags }}" --no-build
+          node scripts/add-note.js "$NOTE_TEXT" \
+            --location "$NOTE_LOCATION" \
+            --badge "$NOTE_BADGE" \
+            --tags "$NOTE_TAGS" \
+            --book "$NOTE_BOOK" \
+            --author "$NOTE_AUTHOR" \
+            --page "$NOTE_PAGE" \
+            --no-build
 
       - name: Commit and push source update to hexo-src-2
         run: |

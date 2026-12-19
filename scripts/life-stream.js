@@ -19,12 +19,31 @@ function renderParagraphs(text) {
   return lines.map(line => `<p>${escapeHtml(line).replace(/\n/g, '<br>')}</p>`).join('\n        ');
 }
 
+function renderQuoteSource(note) {
+  const book = note.book ? String(note.book).trim() : '';
+  const author = note.author ? String(note.author).trim() : '';
+  const page = note.page ? String(note.page).trim() : '';
+  if (!book && !author && !page) return '';
+
+  const title = book ? (/^《.*》$/.test(book) ? book : `《${book}》`) : '';
+  const pageLabel = page
+    ? (/^(第|p\.|pp\.)/i.test(page) ? page : `第 ${page} 页`)
+    : '';
+
+  return `<p class="life-stream-cite">——${escapeHtml([title, author, pageLabel].filter(Boolean).join('，'))}</p>`;
+}
+
 function generateNoteCard(note) {
   const category = note.category || 'observation';
   const badge = note.badge || (category === 'reading' ? '读书思考' : '日常观察');
   const badgeClass = category === 'reading' ? 'life-stream-badge is-reading' : 'life-stream-badge';
   const location = note.location ? `<span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> ${escapeHtml(note.location)}</span>` : '';
   const date = note.date || '';
+  const hasQuoteSource = Boolean(note.book || note.author || note.page);
+  const bodyHtml = renderParagraphs(note.text);
+  const quoteHtml = hasQuoteSource
+    ? `<blockquote class="life-stream-quote">\n          ${bodyHtml}\n        </blockquote>\n        ${renderQuoteSource(note)}`
+    : bodyHtml;
 
   let mediaHtml = '';
   if (note.image) {
@@ -74,7 +93,7 @@ function generateNoteCard(note) {
       </header>
 
       <div class="life-stream-body">
-        ${renderParagraphs(note.text)}${mediaHtml}${articleHtml}
+        ${quoteHtml}${mediaHtml}${articleHtml}
       </div>
 
       ${tags.length > 0 ? `
