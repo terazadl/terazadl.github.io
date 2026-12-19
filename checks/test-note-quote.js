@@ -174,6 +174,23 @@ check('page labels p. and pp. are kept', () => {
   assert.ok(ppNote.includes('data-copy="引文&#10;——《书名》 pp. 12–15"'), 'pp. label kept');
 });
 
+check('already-bracketed book is not double-wrapped', () => {
+  const html = renderNotes([
+    {
+      id: 'bracketed-book',
+      date: '2026-12-19',
+      category: 'reading',
+      text: '引文',
+      book: '《书名》',
+      author: '作者',
+      page: '12'
+    }
+  ]);
+  assert.ok(html.includes('data-copy="引文&#10;——《书名》 作者 第 12 页"'), 'copy text keeps one bracket pair');
+  assert.ok(html.includes('——《书名》，作者，第 12 页'), 'cite keeps one bracket pair');
+  assert.ok(!html.includes('《《书名》》'), 'book is not double-wrapped');
+});
+
 check('copy script works on mobile and gives feedback', () => {
   const html = renderNotes([oldReadingNote]);
   assert.ok(html.includes('navigator.clipboard'), 'clipboard API used');
