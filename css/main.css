@@ -1221,7 +1221,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #ff9dc2;
+  background: #ff9eff;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -6547,6 +6547,25 @@ body.portfolio-collection-page ul.breadcrumb {
 .life-stream-body p:last-child {
   margin-bottom: 0;
 }
+.life-stream-quote {
+  border-left: 3px solid rgba(47,85,212,0.35);
+  margin: 0 0 10px;
+  padding: 2px 0 2px 16px;
+}
+.life-stream-quote p {
+  margin: 0 0 10px;
+}
+.life-stream-quote p:last-child {
+  margin-bottom: 0;
+}
+.life-stream-cite {
+  color: var(--portfolio-muted);
+  font-family: var(--research-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+  text-align: right;
+}
 .life-stream-media {
   border-radius: 8px;
   margin: 14px 0 12px;
@@ -6626,6 +6645,10 @@ body.portfolio-collection-page ul.breadcrumb {
 .life-stream-footer {
   display: flex;
   align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  justify-content: space-between;
   gap: 12px;
   margin-top: 14px;
   padding-top: 12px;
@@ -6642,6 +6665,32 @@ body.portfolio-collection-page ul.breadcrumb {
   color: var(--portfolio-muted);
   font-family: var(--research-sans);
   font-size: 12px;
+}
+.life-quote-copy {
+  background: transparent;
+  border: 1px solid rgba(47,85,212,0.3);
+  border-radius: 999px;
+  color: var(--portfolio-blue);
+  cursor: pointer;
+  font-family: var(--research-sans);
+  font-size: 12px;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 8px 12px;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.life-quote-copy:hover,
+.life-quote-copy:focus-visible {
+  background: rgba(47,85,212,0.08);
+  border-color: rgba(47,85,212,0.5);
+}
+.life-quote-copy:focus-visible {
+  outline: 2px solid var(--portfolio-blue);
+  outline-offset: 2px;
+}
+.life-quote-copy.is-copied {
+  background: rgba(47,85,212,0.12);
 }
 @media (max-width: 640px) {
   .life-channel-nav {
