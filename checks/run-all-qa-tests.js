@@ -67,6 +67,12 @@ const testSuites = [
     name: 'Homepage Content Rules Lock (SITES-40)',
     file: 'checks/test-homepage-content-rules.js',
     desc: 'Verifies no retired weekly links on homepage, one 4-layer featured essay card, hero anchor, and static latest list'
+  },
+  {
+    id: 'SUITE-11',
+    name: 'Life Stream Quote Fields & Publish Workflow Safety',
+    file: 'checks/test-note-quote.js',
+    desc: 'Verifies quote rendering, add-note fields, and env-based workflow input handling'
   }
 ];
 
