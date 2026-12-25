@@ -19,13 +19,13 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/07/is-bitcoin-digital-gold/</loc>
+    <loc>https://terazadl.github.io/2026/09/counterclockwise-adult-learning-japanese/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/09/counterclockwise-adult-learning-japanese/</loc>
+    <loc>https://terazadl.github.io/2026/07/is-bitcoin-digital-gold/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -49,14 +49,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/09/one-hour-to-chengdu-and-one-hour-away/</loc>
-    <lastmod>2026-09-04</lastmod>
+    <loc>https://terazadl.github.io/2026/02/shirakawa-boj-39-years/</loc>
+    <lastmod>2026-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/02/shirakawa-boj-39-years/</loc>
-    <lastmod>2026-02-11</lastmod>
+    <loc>https://terazadl.github.io/2026/09/one-hour-to-chengdu-and-one-hour-away/</loc>
+    <lastmod>2026-09-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -67,14 +67,14 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/02/two-broken-economic-conventions/</loc>
-    <lastmod>2026-02-12</lastmod>
+    <loc>https://terazadl.github.io/2026/01/taleb-against-bitcoin/</loc>
+    <lastmod>2026-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/01/taleb-against-bitcoin/</loc>
-    <lastmod>2026-02-11</lastmod>
+    <loc>https://terazadl.github.io/2026/02/two-broken-economic-conventions/</loc>
+    <lastmod>2026-02-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -103,13 +103,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://terazadl.github.io/about/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://terazadl.github.io/event-radar/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/about/</loc>
+    <loc>https://terazadl.github.io/js/weekly-charts.js</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -121,19 +127,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/topics/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://terazadl.github.io/projects/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/js/weekly-charts.js</loc>
+    <loc>https://terazadl.github.io/topics/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
