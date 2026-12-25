@@ -37,6 +37,11 @@ on:
         required: false
         default: ""
         type: string
+      thought:
+        description: "自己的感想（可选，显示在引文下方）"
+        required: false
+        default: ""
+        type: string
 
 concurrency:
   group: publish-note-${{ github.ref }}
@@ -79,6 +84,7 @@ jobs:
           NOTE_BOOK: ${{ inputs.book }}
           NOTE_AUTHOR: ${{ inputs.author }}
           NOTE_PAGE: ${{ inputs.page }}
+          NOTE_THOUGHT: ${{ inputs.thought }}
         run: |
           node scripts/add-note.js --text "$NOTE_TEXT" \
             --location "$NOTE_LOCATION" \
@@ -87,6 +93,7 @@ jobs:
             --book "$NOTE_BOOK" \
             --author "$NOTE_AUTHOR" \
             --page "$NOTE_PAGE" \
+            --thought "$NOTE_THOUGHT" \
             --no-build
 
       - name: Commit and push source update to hexo-src-2

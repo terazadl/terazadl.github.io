@@ -36,6 +36,16 @@ function renderQuoteSource(note) {
   return `<p class="life-stream-cite">——${escapeHtml([title, author, pageLabel].filter(Boolean).join('，'))}</p>`;
 }
 
+function renderThought(note) {
+  const thought = note.thought ? String(note.thought).trim() : '';
+  if (!thought) return '';
+  return `
+        <div class="life-stream-thought">
+          ${renderParagraphs(thought)}
+        </div>`;
+}
+
+// The reader's own thought is left out on purpose: Douban gets quote + source.
 function buildDoubanText(note) {
   const text = note.text ? String(note.text).trim() : '';
   const book = note.book ? String(note.book).trim() : '';
@@ -174,7 +184,7 @@ function generateNoteCard(note) {
       </header>
 
       <div class="life-stream-body">
-        ${quoteHtml}${mediaHtml}${articleHtml}
+        ${quoteHtml}${renderThought(note)}${mediaHtml}${articleHtml}
       </div>
 
       ${footerHtml}

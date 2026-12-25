@@ -74,6 +74,7 @@ function printHelp() {
    --book           摘句书名 (可选，渲染在引文下方)
    --author         摘句作者 (可选)
    --page           摘句页码/出处 (可选，例如 "12" 或 "第 12 页")
+   --thought        自己的感想 (可选，显示在引文和出处下方，不进引用块)
    -p, --photo      本地随手拍照片路径 (将自动复制并引用)
    --deploy         生成后立即提交 git 并发布到 GitHub Pages 线上
    --no-build       仅写入 notes.yml 数据，不触发 hexo generate
@@ -183,7 +184,7 @@ async function runInteractive() {
   });
 }
 
-async function publishNote({ text, location, category, badge, tags, photoPath, book, author, page, shouldBuild, shouldDeploy }) {
+async function publishNote({ text, location, category, badge, tags, photoPath, book, author, page, thought, shouldBuild, shouldDeploy }) {
   const now = new Date();
   const pad = (n) => String(n).padStart(2, '0');
   const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
@@ -228,6 +229,7 @@ async function publishNote({ text, location, category, badge, tags, photoPath, b
   if (book) newNote.book = book;
   if (author) newNote.author = author;
   if (page) newNote.page = page;
+  if (thought) newNote.thought = thought;
   newNote.tags = tags;
   if (finalImageUrl) newNote.image = finalImageUrl;
 
@@ -236,7 +238,7 @@ async function publishNote({ text, location, category, badge, tags, photoPath, b
   const dumpedYaml = yaml.dump(notes, { lineWidth: -1, quotingType: '"' });
   fs.writeFileSync(
     notesFile,
-    `# 生活手记与自留地数据源 (Life Stream Notes)\n# 自动按顺序在 /life/ 页面展示，最新的一条排在最前面\n# 可选摘句字段: book（书名）、author（作者）、page（页码/出处）\n\n${dumpedYaml}`,
+    `# 生活手记与自留地数据源 (Life Stream Notes)\n# 自动按顺序在 /life/ 页面展示，最新的一条排在最前面\n# 可选摘句字段: book（书名）、author（作者）、page（页码/出处）\n# 可选感想字段: thought（自己的话，显示在引文和出处下方）\n\n${dumpedYaml}`,
     'utf8'
   );
 
@@ -325,6 +327,7 @@ async function main() {
   let book = '';
   let author = '';
   let page = '';
+  let thought = '';
   let photoPath = '';
   let shouldBuild = true;
   let shouldDeploy = false;
@@ -347,6 +350,8 @@ async function main() {
       author = args[++i] || '';
     } else if (arg === '--page') {
       page = args[++i] || '';
+    } else if (arg === '--thought') {
+      thought = (args[++i] || '').trim();
     } else if (arg === '-p' || arg === '--photo' || arg === '--image') {
       photoPath = sanitizePath(args[++i]);
     } else if (arg === '--deploy') {
@@ -391,6 +396,7 @@ async function main() {
     book,
     author,
     page,
+    thought,
     photoPath,
     shouldBuild,
     shouldDeploy

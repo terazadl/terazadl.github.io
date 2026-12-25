@@ -191,6 +191,36 @@ check('already-bracketed book is not double-wrapped', () => {
   assert.ok(!html.includes('《《书名》》'), 'book is not double-wrapped');
 });
 
+check('thought renders after the citation, outside the quote block', () => {
+  const html = renderNotes([
+    {
+      id: 'thought-note',
+      date: '2026-12-25',
+      category: 'reading',
+      text: '书中原文',
+      book: '书名',
+      thought: '感想一\n\n感想二 <b>x</b>',
+      tags: ['读书思考']
+    }
+  ]);
+  const quoteEnd = html.indexOf('</blockquote>');
+  const cite = html.indexOf('class="life-stream-cite"');
+  const thought = html.indexOf('class="life-stream-thought"');
+  assert.ok(quoteEnd > -1 && quoteEnd < cite && cite < thought, 'order is quote, citation, thought');
+  assert.ok(!html.slice(0, quoteEnd).includes('感想一'), 'thought is not inside the quote');
+  assert.ok(html.includes('<p>感想一</p>'), 'first thought paragraph');
+  assert.ok(html.includes('<p>感想二 &lt;b&gt;x&lt;/b&gt;</p>'), 'second paragraph, escaped');
+  assert.ok(html.includes('data-copy="书中原文&#10;——《书名》"'), 'copy text excludes the thought');
+});
+
+check('empty or missing thought adds no markup', () => {
+  const base = { id: 'n', date: '2026-12-25', category: 'reading', text: '引文', book: '书名', tags: [] };
+  const missing = renderNotes([base]);
+  assert.ok(!missing.includes('life-stream-thought'), 'no thought block');
+  assert.strictEqual(renderNotes([{ ...base, thought: '' }]), missing, 'empty string renders the same');
+  assert.strictEqual(renderNotes([{ ...base, thought: ' \n ' }]), missing, 'whitespace renders the same');
+});
+
 check('copy script works on mobile and gives feedback', () => {
   const html = renderNotes([oldReadingNote]);
   assert.ok(html.includes('navigator.clipboard'), 'clipboard API used');
@@ -255,6 +285,14 @@ check('add-note.js infers 摘句 when quote fields are present and badge is empt
   assert.deepStrictEqual(note.tags, ['摘句']);
 });
 
+check('add-note.js writes thought only when it is given', () => {
+  const note = runAddNote(['--text', '引文', '--book', '书名', '--thought', '-我的感想\n\n第二段']);
+  assert.strictEqual(note.text, '引文');
+  assert.strictEqual(note.thought, '-我的感想\n\n第二段');
+  const empty = runAddNote(['--text', '引文', '--book', '书名', '--thought', '']);
+  assert.ok(!Object.prototype.hasOwnProperty.call(empty, 'thought'), 'no thought field when empty');
+});
+
 check('add-note.js accepts text starting with a hyphen via --text', () => {
   const note = runAddNote(['--text', '-以连字符开头的引文']);
   assert.strictEqual(note.text, '-以连字符开头的引文');
@@ -298,6 +336,17 @@ check('publish-note workflow passes inputs through env', () => {
   });
   assert.ok(step.run.includes('--text "$NOTE_TEXT"'), 'shell uses the quoted env variable');
   assert.ok(!step.run.includes('${{ inputs.'), 'run script does not interpolate inputs directly');
+});
+
+check('publish-note workflow passes thought through env', () => {
+  const workflow = yaml.load(fs.readFileSync(path.join(repoRoot, '.github', 'workflows', 'publish-note.yml'), 'utf8'));
+  const input = (workflow.on || workflow[true]).workflow_dispatch.inputs.thought;
+  assert.ok(input, 'input thought present');
+  assert.strictEqual(input.required, false, 'thought is optional');
+  assert.strictEqual(input.default, '', 'thought defaults to empty');
+  const step = workflow.jobs.publish.steps.find((item) => item.name === 'Add Note to source/_data/notes.yml');
+  assert.strictEqual(step.env.NOTE_THOUGHT, '${{ inputs.thought }}');
+  assert.ok(step.run.includes('--thought "$NOTE_THOUGHT"'), 'shell uses the quoted env variable');
 });
 
 // ---------------------------------------------------------------------------
