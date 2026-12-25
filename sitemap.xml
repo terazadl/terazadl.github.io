@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://terazadl.github.io/2026/08/china-economy-mid-2026-two-speed-slowdown/</loc>
-    <lastmod>2026-08-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://terazadl.github.io/2026/08/building-polymarket-observatory-for-chinese-users/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -37,8 +31,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/07/japan-negative-real-estate/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <loc>https://terazadl.github.io/2026/08/china-economy-mid-2026-two-speed-slowdown/</loc>
+    <lastmod>2026-08-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -51,6 +45,12 @@
   <url>
     <loc>https://terazadl.github.io/2026/09/one-hour-to-chengdu-and-one-hour-away/</loc>
     <lastmod>2026-09-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://terazadl.github.io/2026/07/japan-negative-real-estate/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -103,12 +103,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/about/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://terazadl.github.io/event-radar/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -139,6 +133,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://terazadl.github.io/about/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://terazadl.github.io/essays/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -163,12 +163,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/categories/markets/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.4</priority>
-  </url>
-  <url>
     <loc>https://terazadl.github.io/categories/ai-industry/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
@@ -176,6 +170,12 @@
   </url>
   <url>
     <loc>https://terazadl.github.io/categories/Life/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://terazadl.github.io/categories/markets/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
@@ -191,18 +191,6 @@
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
-  </url>
-  <url>
-    <loc>https://terazadl.github.io/tags/%E4%B8%AD%E5%9B%BD/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://terazadl.github.io/tags/%E6%88%BF%E5%9C%B0%E4%BA%A7/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://terazadl.github.io/tags/Polymarket/</loc>
@@ -230,6 +218,18 @@
   </url>
   <url>
     <loc>https://terazadl.github.io/tags/%E4%BA%A7%E4%B8%9A%E6%94%BF%E7%AD%96/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://terazadl.github.io/tags/%E4%B8%AD%E5%9B%BD/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://terazadl.github.io/tags/%E6%88%BF%E5%9C%B0%E4%BA%A7/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.3</priority>
