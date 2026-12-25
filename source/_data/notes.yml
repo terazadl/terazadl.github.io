@@ -2,6 +2,14 @@
 # 自动按顺序在 /life/ 页面展示，最新的一条排在最前面
 # 可选摘句字段: book（书名）、author（作者）、page（页码/出处）
 
+- id: note-1798202186892
+  date: "2026-12-25"
+  location: 东京
+  category: reading
+  badge: 读书思考
+  text: 爱默生曾说：“我们对生活有种种期许，却从未真正生活过。”
+  tags:
+    - 读书思考
 - id: note-1798190057130
   date: "2026-12-25"
   location: 东京
