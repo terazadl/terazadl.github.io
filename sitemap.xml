@@ -109,19 +109,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/event-radar/</loc>
-    <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://terazadl.github.io/js/weekly-charts.js</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/life/</loc>
+    <loc>https://terazadl.github.io/topics/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -133,7 +127,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/topics/</loc>
+    <loc>https://terazadl.github.io/event-radar/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://terazadl.github.io/life/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
