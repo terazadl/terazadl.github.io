@@ -55,14 +55,20 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/02/shirakawa-boj-39-years/</loc>
-    <lastmod>2026-02-11</lastmod>
+    <loc>https://terazadl.github.io/2026/07/sony-morita-made-in-japan/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/07/sony-morita-made-in-japan/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://terazadl.github.io/2026/02/wang-xiaobo-searching-wushuang/</loc>
+    <lastmod>2026-02-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://terazadl.github.io/2026/02/shirakawa-boj-39-years/</loc>
+    <lastmod>2026-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -79,8 +85,8 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/2026/02/wang-xiaobo-searching-wushuang/</loc>
-    <lastmod>2026-02-28</lastmod>
+    <loc>https://terazadl.github.io/2026/10/why-i-built-this-probability-observatory/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -89,18 +95,6 @@
     <lastmod>2026-02-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://terazadl.github.io/2026/10/why-i-built-this-probability-observatory/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://terazadl.github.io/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://terazadl.github.io/about/</loc>
@@ -115,13 +109,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://terazadl.github.io/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://terazadl.github.io/js/weekly-charts.js</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/life/</loc>
+    <loc>https://terazadl.github.io/topics/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -133,7 +133,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://terazadl.github.io/topics/</loc>
+    <loc>https://terazadl.github.io/life/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
