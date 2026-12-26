@@ -3,6 +3,17 @@
 # 可选摘句字段: book（书名）、author（作者）、page（页码/出处）
 # 可选感想字段: thought（自己的话，显示在引文和出处下方）
 
+- id: note-1798276134815
+  date: "2026-12-26"
+  location: 东京
+  category: reading
+  badge: 读书思考
+  text: “基督教有助于整合罗马帝国治下分崩离析的各民族，却瓦解了它之后接触到的弱势文化。”
+  book: 心流
+  thought: 想到这是不是殖民的原因之一呢？搜了下，历史学家通常用Gold，Glory和God来描述殖民的动机。
+  tags:
+    - 读书思考
+    - 心流
 - id: note-1798275771426
   date: "2026-12-26"
   location: 东京
