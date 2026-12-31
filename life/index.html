@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/tera-favicon-16.png">
   <link rel="manifest" href="/images/site.webmanifest">
 
-<link rel="stylesheet" href="/css/main.css?v=20260910095744">
+<link rel="stylesheet" href="/css/main.css?v=20261231132201">
 
 
 
@@ -23,8 +23,8 @@
 <meta property="og:site_name" content="Lei Deng">
 <meta property="og:description" content="读书、迁移、工作与不必归入研究的日常观察与自留地。">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2026-09-10T09:02:18.446Z">
-<meta property="article:modified_time" content="2026-09-10T09:02:18.446Z">
+<meta property="article:published_time" content="2026-09-10T11:21:53.887Z">
+<meta property="article:modified_time" content="2026-09-10T11:21:53.887Z">
 <meta property="article:author" content="Lei Deng">
 <meta property="article:tag" content="China">
 <meta property="article:tag" content="Japan">
@@ -67,8 +67,23 @@
 
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#f5f1e8"><meta name="author" content="Lei Deng">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lato:wght@400;700;900&family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital@0;1&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#100F0F" media="(prefers-color-scheme: dark)">
+<script>
+  (() => {
+    try {
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const scheme = localStorage.getItem("color-scheme") || "light";
+      const isDark = scheme === "dark" || (prefersDark && scheme === "auto");
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      document.documentElement.dataset.themePreference = scheme;
+      document.documentElement.classList.toggle("dark", isDark);
+    } catch (_) {}
+  })();
+</script><meta name="author" content="Lei Deng">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="twitter:title" content="生活">
 <meta name="twitter:description" content="读书、迁移、工作与不必归入研究的日常观察与自留地。">
@@ -107,30 +122,44 @@
   <a class="research-brand" href="/" rel="home" aria-label="Lei Deng — home">
     <span class="research-brand-name">Lei Deng</span>
     <span class="research-brand-divider" aria-hidden="true"></span>
-    <span class="research-brand-field" data-site-i18n="brandField">政治经济 · 市场 · 技术</span>
+    <span class="research-brand-field" data-site-i18n="brandField">随笔 · 读书 · 生活</span>
   </a>
 
   <nav class="research-desktop-nav" aria-label="主导航" data-site-i18n-aria="mainNav">
-    <a href="/politics-economy/" data-nav-root="politics" data-site-i18n="navPolitics">政经</a>
+    <a href="/essays/" data-nav-root="essays" data-site-i18n="navEssays">写作</a>
     <a href="/projects/" data-nav-root="projects" data-site-i18n="navProjects">项目</a>
     <a href="/life/" data-nav-root="life" data-site-i18n="navLife">生活</a>
     <a href="/topics/" data-nav-root="topics" data-site-i18n="navTopics">主题</a>
     <a href="/about/" data-nav-root="about" data-site-i18n="navAbout">关于我</a>
   </nav>
 
-  <div class="research-language-switcher research-desktop-language" aria-label="阅读语言" data-site-i18n-aria="languageSwitcher">
-    <span class="research-language-label" data-site-i18n="languageLabel">Language</span>
-    <a href="/" data-language-link="ZH" title="中文">中</a>
-    <span aria-hidden="true">/</span>
-    <a href="/essays/?lang=EN" data-language-link="EN" title="English">EN</a>
-    <span aria-hidden="true">/</span>
-    <a href="/essays/?lang=JA" data-language-link="JA" title="日本語">日</a>
-  </div>
+  <div class="research-header-controls">
+    <div class="research-language-switcher research-desktop-language" aria-label="阅读语言" data-site-i18n-aria="languageSwitcher">
+      <span class="research-language-label" data-site-i18n="languageLabel">Language</span>
+      <a href="/" data-language-link="ZH" title="中文">中</a>
+      <span aria-hidden="true">/</span>
+      <a href="/essays/?lang=EN" data-language-link="EN" title="English">EN</a>
+      <span aria-hidden="true">/</span>
+      <a href="/essays/?lang=JA" data-language-link="JA" title="日本語">日</a>
+    </div>
 
-  <a class="research-github-link" href="https://github.com/terazadl" target="_blank" rel="noopener">
-    <i class="fab fa-github" aria-hidden="true"></i>
-    <span data-site-i18n="codeLabel">代码</span>
-  </a>
+    <div class="research-theme-switch" role="radiogroup" aria-label="主题">
+      <button type="button" role="radio" aria-checked="false" aria-label="浅色主题" title="浅色主题" data-theme-choice="light">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <button type="button" role="radio" aria-checked="true" aria-label="跟随系统" title="跟随系统" data-theme-choice="auto">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </button>
+      <button type="button" role="radio" aria-checked="false" aria-label="深色主题" title="深色主题" data-theme-choice="dark">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </div>
+
+    <a class="research-github-link" href="https://github.com/terazadl" target="_blank" rel="noopener">
+      <i class="fab fa-github" aria-hidden="true"></i>
+      <span data-site-i18n="codeLabel">代码</span>
+    </a>
+  </div>
 
   <button
     class="research-menu-button"
@@ -150,7 +179,7 @@
       <a href="/essays/?lang=EN" data-language-link="EN" title="English">English</a>
       <a href="/essays/?lang=JA" data-language-link="JA" title="日本語">日本語</a>
     </div>
-    <a href="/politics-economy/" data-site-i18n="navPolitics">政经</a>
+    <a href="/essays/" data-site-i18n="navEssays">写作</a>
     <a href="/projects/" data-site-i18n="navProjects">项目</a>
     <a href="/life/" data-site-i18n="navLife">生活</a>
     <a href="/topics/" data-site-i18n="navTopics">主题</a>
@@ -173,7 +202,6 @@
     if (path.startsWith("/event-radar/")) section = "radar";
     if (path.startsWith("/categories/") || path.startsWith("/tags/")) section = "topics";
     if (path.startsWith("/topics/")) section = "topics";
-    if (path.startsWith("/politics-economy/")) section = "politics";
     if (path.startsWith("/projects/")) section = "projects";
     if (path.startsWith("/life/")) section = "life";
     if (path.startsWith("/about/")) section = "about";
@@ -210,7 +238,7 @@
   <!-- 顶部轻量专栏导航条（支持快速筛选与专栏跳跃） -->
   <div class="life-channel-nav">
     <div class="life-channel-chips" role="tablist" aria-label="手记分类筛选">
-      <button class="life-chip is-active" data-filter="all" role="tab" aria-selected="true">全部手记 <span class="life-chip-count" id="chip-count">7</span></button>
+      <button class="life-chip is-active" data-filter="all" role="tab" aria-selected="true">全部手记 <span class="life-chip-count" id="chip-count">33</span></button>
       <button class="life-chip" data-filter="observation" role="tab" aria-selected="false">日常观察</button>
       <button class="life-chip" data-filter="reading" role="tab" aria-selected="false">读书思考</button>
     </div>
@@ -222,6 +250,816 @@
 
   <!-- 流式自留地手记（由 source/_data/notes.yml 自动生成渲染） -->
   <div class="life-stream-container" id="life-stream">
+
+    <!-- 手记卡片: note-1793431121795 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-31">2026-10-31</time>
+              
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">数据观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>Compared with 2019–2022, Bitcoin’s daily returns from 2023 through October 2026 have been less volatile and positively skewed. Large one-day losses have also become less frequent: declines of 5% or more fell from 93 days (6.37% of days) to 28 (2.00%), while declines of 10% or more fell from 16 days (1.10%) to just one (0.07%). These figures suggest a thinner downside tail, though the data shown here doesn’t tell us whether large gains have become less common.</p>
+        <div class="life-stream-media">
+          <img src="/images/notes/note-1793431121795.svg" alt="手记附图" loading="lazy">
+        </div>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#Bitcoin</span>
+          <span class="life-stream-tag">#市场观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1793085942119 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-27">2026-10-27</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>有时候听“老厉害”的投稿，会觉得很多人都处在一种相似的迷茫里：隐约感觉现在的生活和工作方式不可持续，却又不知道具体该做什么。</p>
+        <p>我也常有这种感觉。回头看过去三十年、这四年，再想想未来几十年，总觉得它们像是几个很不一样的时代。比如我上初中地理书上介绍日本还是爱知世博会的机器人呢，现在日本机器人已经不当打了。欧洲也是。我甚至寻思，《昨日的世界》那种氛围与今天很相似。奥地利的居民看起来过得还不错，但外面有一个攻势强劲的国家在崛起。</p>
+        <p>但无论如何，好像不得不牺牲部分确定性，去做一些常规之外的尝试了，因为未来，技术和劳动力的大换轨是个很明确的事吧。当然我们也不必说一定要研究大模型创业才能在未来生存，但是肯定有一个下限，至少要满足这个下限，才能说我能在以后也活下去，活得不错。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+          <span class="life-stream-tag">#未来</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1793079711399 -->
+    <article class="life-stream-card" data-category="reading">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-27">2026-10-27</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge is-reading">读书思考</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>In the Age of AI, We Should Aim for More Than Greater Efficiency</p>
+        <p>I’ve been reading some microeconomics lecture slides. They describe production with a simple idea: output depends on capital, labor, and productivity. That made me wonder: if AI dramatically increases productivity, who gets the gains?</p>
+        <p>Someone might use AI to double their output without doubling their income. If someone else owns the models, computing power, data, products, and customer relationships, they may simply become a more efficient worker. Technological progress creates more value, but who receives that value depends on ownership, control, and bargaining power.</p>
+        <p>So I’m starting to think that, in the age of AI, our goal shouldn’t be limited to learning more tools and working faster. We should also try to own things that can keep generating value: products, creative work, intellectual property, lasting customer relationships, equity in a business, or even a workflow we control ourselves.</p>
+        <p>Building skills still matters. But the question I keep coming back to is: Whose assets am I helping to build as I become more capable?</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#读书思考</span>
+          <span class="life-stream-tag">#AI</span>
+          <span class="life-stream-tag">#经济学</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1792067040976 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-14">2026-10-14</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>昨日、優しい人事の方と30分ほどお話ししました。外国人であることや新卒ではないことに不安を感じていましたが、温かい言葉をかけていただき、気持ちが軽くなりました。お話しできて本当に楽しかったです。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791981800000 -->
+    <article class="life-stream-card" data-category="reading">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-14">2026-10-14</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge is-reading">读书思考</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>確かに。</p>
+        <p>“Most of us view the world as more benign than it really is, our own attributes as more favorable than they truly are, and the goals we adopt as more achievable than they are likely to be. ... Optimistic bias can be both a blessing and a risk.”<br>— Daniel Kahneman, Thinking, Fast and Slow</p>
+        <p>There is a quiet, uncomfortable honesty in this line.</p>
+        <p>If everyone calculated the odds with cold, unvarnished precision, very little would ever begin. Nobody would relocate to a foreign country in their thirties, start a project from a blank page, or bet years of effort on an uncertain pursuit. In Kahneman’s view, optimistic bias is the engine of human enterprise — it gives us the irrational courage to start before we fully realize how difficult the path will be.</p>
+        <p>The blessing is momentum: you begin because you overestimate your chances.<br>The risk is consequence: the world does not lower its friction just because you were hopeful.</p>
+        <p>Perhaps the real discipline isn't trying to eradicate the bias — without it, we simply freeze. It's knowing where to divide the work: use irrational optimism to give yourself the nerve to begin, and ruthless honesty to navigate the reality once you’re in motion.</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#读书思考</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791681713327 -->
+    <article class="life-stream-card" data-category="reading">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-11">2026-10-11</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge is-reading">读书思考</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>This week, I read two articles by Aswath Damodaran, who is famous for his work on valuation.</p>
+        <p>I have known his name for more than ten years. I believe I once tried to read one of his books in Chinese, but somehow I gave up. It left me with the impression of too much mathematics.</p>
+        <p>Recently, as I started to dig into Bitcoin, I often discussed it with my AI assistant, and it recommended Damodaran to me. So I read two of his articles, one published in 2014 and the other in 2017.</p>
+        <p>In 2014, Damodaran wrote that Bitcoin could be priced but not valued, because it is not an asset like a stock. We can value stocks with tools such as P/E ratios and DCF models, but Bitcoin generates no cash flows, so it cannot be valued, just as we cannot value currencies like the yen, the dollar or the RMB. The distinction is this: we price something through supply and demand, while we value something through its cash flows. I find this insightful.</p>
+        <p>He also argued that Bitcoin might not succeed as a digital currency, because it is too volatile. He had watched Bitcoin for several years, yet he did not own any, at least as of 2017.</p>
+        <p>The lesson I took from this: when we look at an innovation, we are often puzzled by it and try to explain it within our existing framework. But innovations evolve. Bitcoin does not need to meet every requirement of a currency in order to survive. The better question is: even if it fails as a currency, what need does it meet well enough to keep it alive?</p>
+        <p>In Bitcoin’s case, the answer seems to be its role as a store of value, something closer to digital gold than to money. It also paved the way for stablecoins, which fit the idea of a digital currency far better. Interestingly, stablecoins succeed precisely by pegging to fiat currencies to remove volatility, which suggests Damodaran’s original concern was right, even if his conclusion about Bitcoin’s future was too narrow.</p>
+        <p>https://aswathdamodaran.blogspot.com/2014/03/bitcoin-q-bubble-or-breakthrough-both.html<br>https://aswathdamodaran.substack.com/p/the-bitcoin-boom-asset-currency-commodity-17-10-24</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#读书思考</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791359161573 -->
+    <article class="life-stream-card" data-category="reading">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-07">2026-10-07</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge is-reading">读书思考</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>His article in 2017 is evolving. Although he still views that bitcoin is not an asset, he gives us a wonderful insight: you cannot value bitcoin since it has no cash flow, but you can trade it. Trading is influenced by mood and supply &amp; demand, of course.</p>
+        <p>https://aswathdamodaran.substack.com/p/the-bitcoin-boom-asset-currency-commodity-17-10-24</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#读书思考</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791356814903 -->
+    <article class="life-stream-card" data-category="reading">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-07">2026-10-07</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge is-reading">读书思考</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>We usually classify a new object based on existing theory, so we usually doubt whether it will succeed. Maybe we should consider what criteria will make it not die instead of framing it in old theory.</p>
+        <p>https://aswathdamodaran.blogspot.com/2014/03/bitcoin-q-bubble-or-breakthrough-both.html</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#读书思考</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791100522878 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-04">2026-10-04</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>一、别忘了AI会“不择手段”，包括但不限于：<br>（1）为了完成你给的指令，它可能会改测试、绕过测试、或者没有测试就回复绿灯</p>
+        <p>（2）会为了完成现在的目标，破坏以前的代码</p>
+        <p>因为AI 只优化你明确说出的目标，没有写进目标的约束，对它没有成本。</p>
+        <p>二、品味和判断力不相等<br>经常有人说，AI 时代最重要的能力不是执行，而是判断力或者品味。</p>
+        <p>单看这句话，像一个禅宗故事——</p>
+        <p>禅是什么</p>
+        <p>判断力是什么</p>
+        <p>品味是什么。</p>
+        <p>听的人点头，却不知道明天早上该做什么。</p>
+        <p>事实上，两者并不相等，来源也不同。判断力是对后果的认识：你知道 AI 生成的代码可能带来什么，知道如何取舍，知道资源花在哪里更值得。它来自做决定并承担结果。</p>
+        <p>但“做很多事”本身还不够，结果必须有机会反过来教你，也就是你能把成败归因于自己当时的选择。否则做得再多，积累的只是产出，不是判断。</p>
+        <p>品味是对差距的认识：看过无数优秀作品之后形成的挑剔，让你知道好的是什么样子，也就知道手上的东西差在哪里。这种参照物，恐怕大部分不会来自自己 vibe 出来的产品，因为 AI 给出的默认结果，往往是廉价的模板。不过只看也不够，自己动手做出来的东西与心里所想的距离，本身就在训练眼光。</p>
+        <p>“为我生成一个漂亮的页面，像苹果那种”，得到的几乎一定是模板。这未必是 AI 做不到，有经验的人能够给出参考、写下规范、逐轮修改，结果会好得多。</p>
+        <p>真正的限制在于：没有品味的人，看不出模板差在哪里（比如刚开始肝项目的我），也就无法指挥它修改。</p>
+        <p>另外，交互和审美常被一个“好看”混在一起，其实前者更接近判断力（这一步该不该有，用户会卡在哪里），后者更接近品味（为什么是这个间距、这个字重）。</p>
+        <p>所以判断力需要自己做事，并能够复盘结果为什么产生；品味则需要大量看别人做得好的东西，也需要亲自去试试自己和别人的差距。</p>
+        <p>三、规范流程<br>最开始 vibe 的时候，聊需求、写代码、测试、部署都在同一个聊天框里。一个 AI 的五小时额度用完，就换另一个，代码散落在不同的对话里，哪一版最新，还得让接手的 agent 自己检查一番。这逼着我学了 git：每一次改动都有记录。</p>
+        <p>后来我换用了能接入多家模型的 AI 编程工具（才知道现在有个新名词叫“ADE”，区别于“IDE”），一家额度用完可以换另一家。再后来，我让 Claude 为我设计了一份协同手册，规定哪个模型做原型、哪个写代码、哪个 review。把角色分给不同公司的模型，是 Claude 给我的建议，大意是：同一家公司的模型，即使有高低级之分，也可能有相近的盲区，自己审自己，容易灯下黑。</p>
+        <p>我现在的流程是这样：先和 Codex、Claude 各自最强的模型聊需求，确定之后生成 PRD 和写明验收标准的 user story，在 Linear 里建立需求，再把 Linear 里的需求作为提示交给写代码的 agent。写代码这一步挑便宜量大的模型，比如 Gemini 3.8 Flash 或 ChatGPT Luna，写完后由另一家的模型 review。不一定是最好的做法，但应该比我之前的蛮干要 robust。</p>
+        <p>我以前的蛮干模式，经常是迫不及待上线，上线之后 audit，发现 P0 问题，继续蛮干着修，继续 audit，又发现 P0 问题，如此循环。问题在于 audit 或者说审核来得太晚，也不科学，比如应该找别家模型来审核。现在这套流程，则把发现问题的时刻，尽量提前到上线之前。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791078115140 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-04">2026-10-04</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>A good way to get away from the strange Chinese produced by AI: just use English. I cannot find any uncomfortable moments when reading in English. I think it is because I am not a native speaker.</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1791073928658 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-10-04">2026-10-04</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>Vibe coding needs more active participation, which may differ from what some people imagine.</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1790656340987 -->
+    <article class="life-stream-card" data-category="reading">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-29">2026-09-29</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge is-reading">读书思考</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>豆包认定我“无法打开外网”，所以无法为我转录张小珺的节目为文字。但我的网络肯定没问题，所以原因大概不在网络，而在手机号：用大陆号码注册的账号，目前似乎还不支持处理海外内容。不过，同样是豆包，变量只要换成标准套餐就完成了。有标准套餐的Andy顺手帮我转录了一期 Vitalik 的访谈。由于Vitalik 说的是中文，豆包还自动做了校对，成品几乎不用再改。</p>
+        <p>我知道张小珺和她的节目很久了，但一直觉得自己的知识背景差得太远，没什么勇气点开。前几天终于听了一些曾鸣教授的访谈，收获很大。问题是节目太长，我想要一份全文。</p>
+        <p>对背景不够的人来说，“听”是很吃力的：术语一闪而过，逻辑链一断就接不上，也没法停下来查。“读”则可以回头、可以划线，也可以把一段话存进 Obsidian 慢慢消化。所谓“没有勇气听”，很大程度上是形式的问题，不完全是能力的问题。</p>
+        <p>我先去搜现成的全文。张小珺团队的公众号“语言即世界”上有一部分节目的文字版，不全，但整理得很用心，可读性很高。为了得到这些文章，我先让 AI 写了一段脚本在浏览器 console 里运行，结果被平台检测到，失败了。接着我想让 Grok 抓取节目链接，再交给另一个 agent 去找全文，分散“作案”流程，Grok 直接回复无法抓取。然后就是开头那行豆包的报错。</p>
+        <p>现在留在我手上的是一堆拼凑起来的材料：几期被转载、网上能搜到的全文，几篇用 Obsidian 插件手动存下的公众号文章，还有一篇豆包转录稿。更稳的办法是在本地跑 Whisper，门槛比我原先想的低，下一步大概会这么做。可能工具的门槛，常常比知识的门槛更早把人挡在门外，这也是AI的价值吧，让我们更有勇气尝试我们不懂的。</p>
+        <p>读张小珺的访谈，让我想起十几年前读的吴军《浪潮之巅》。两者都是局内人讲产业，都很精彩，但“局内”的程度并不一样。吴军在 Google 工作过，谈 Google 时是当事人；谈 AT&amp;T、IBM、摩托罗拉、雅虎时，更多是一个懂行的观察者。张小珺的嘉宾则是创业者、投资人和大厂高管，讲的都是自己手上正在做的事。</p>
+        <p>更大的差别在于时间位置。《浪潮之巅》常被当成一本讲伟大公司的书，但它真正的主题是兴衰：一家公司怎样踩上一波技术浪潮，又怎样被下一波浪潮拍下去。吴军动笔时，很多结局已经揭晓，他可以从结果倒推原因，把成败讲得井井有条。这是复盘的优势，也是复盘的局限。知道答案之后，任何一条路径都显得顺理成章，而那些同样聪明、却押错了方向的人，很容易从叙事里消失。</p>
+        <p>张小珺的访谈正好相反。每个嘉宾都对未来有判断、有期许，但那个未来究竟会怎样，没有人知道。所以她的节目读起来没有《浪潮之巅》那么整齐，却多了一样复盘给不了的东西：一份事前的记录。它保存的是判断做出那一刻的信息、犹豫和赌注，而不是事后修剪过的因果。</p>
+        <p>我原本想说，吴军的书适合美股投资者，拿来理解那些已经上市的好公司。但细想之下，《浪潮之巅》如果对投资者有什么提醒，恰恰是巨头也会被颠覆。最危险的不是失去能力，而是仍然拥有一套很强、却不再对应现实的能力。更准确的区分也许是：《浪潮之巅》适合用来理解一个产业怎样走到今天；张小珺的节目适合身处其中的人，比如创业者，也包括像我这样还在努力弄清 AI 是什么、能做什么的普通人。</p>
+        <p>这些访谈最大的价值，可能要过几年才会显现。到那时答案已经揭晓，回头再看，谁判断对了，谁判断错了，谁理由对而结论错，一份事前记录会比任何复盘都诚实。它会成为下一本《浪潮之巅》的原始材料。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#读书思考</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789776848833 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-19">2026-09-19</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>准备了一堆项目的内容，结果面试官考两个基础的财务知识，用进废退，久了没接触加上又是日语，懵得很彻底。但这次对tiktok体验很好，无怪乎人能做得这么好。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789653027532 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-17">2026-09-17</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>和邓煜一样喜欢《漂流瓶》这首歌。以前还经常当M面唱呢。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789616006391 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-17">2026-09-17</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>东京街头又能闻到桂花了。秋天是母亲生日的季节，但也是我外公去世的季节..</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789474490968 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-15">2026-09-15</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>我的一个语校同学，是香港前五的大学毕业的，拿Jfind签证，虽然没有正式上班，但一直在接freelancer的工作，专业是design，但目前已经在用astra做游戏了。新时代像梦一样。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789395858416 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-14">2026-09-14</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>发现俺们老中的AI至少用来校对文稿很不行，把我由奥特曼家做得好好的材料改得面目全非。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789394040462 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-14">2026-09-14</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>有时候会想，如果早几年作出决定，现在可能会轻松一些；我为过去的迟疑付出了代价。但我今天继续留下，同样会让未来的自己付出代价。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+          <span class="life-stream-tag">#感悟</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789393871941 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-14">2026-09-14</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>花了十几年才明白的事：能够继续，不等于应该继续；没有崩溃，也不等于没有代价。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+          <span class="life-stream-tag">#感悟</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789296393287 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-13">2026-09-13</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>跟某安越来越多想法同步的瞬间，常常是我想到还没说出来就被他讲出来。有时是由当前话题的联想，有时则是下午的某个瞬间想吃冰淇淋。前者可以用摄入的讯息同质性提高来说明，冰淇淋如何解释呢？怪了。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789292387840 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-13">2026-09-13</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>最欣赏又专业又有温度的人。理性但是善良。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789262984974 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-13">2026-09-13</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>我喜欢柴姐姐不是因为喜欢她的选题或者其他，只是欣赏她做事的态度，不疾不徐，言之有物。今天是靠作品说话的年代，那些看不上她的人，尤其是做新闻做报道的人，可以拿更好的东西来踩她的作品，而不是像现在这样瞧不上她但是自己一周更三期播客。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789262698053 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-13">2026-09-13</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>根据我的观察，至少有四川话、闽南语、粤语和上海话，将&quot;下雨&quot;说成&quot;落雨&quot;。&quot;下雨&quot;是北方词汇，建国后强势。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789178740143 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-12">2026-09-12</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>我现在已经发展到妆容修正都让奥特曼出一稿，Claude来review了。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常观察</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789099117048 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-11">2026-09-11</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>昨天教师节，给已12年未见的M老师发了信息。她说，你也要开心啊。<br>多么好的祝福。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+        </div>
+      </footer>
+    </article>
+
+    <!-- 手记卡片: note-1789050303540 -->
+    <article class="life-stream-card" data-category="observation">
+      <header class="life-stream-header">
+        <div class="life-stream-author-info">
+          <div class="life-stream-avatar" aria-hidden="true">LD</div>
+          <div class="life-stream-meta">
+            <span class="life-stream-author-name">Lei Deng</span>
+            <div class="life-stream-submeta">
+              <time datetime="2026-09-10">2026-09-10</time>
+              <span aria-hidden="true">·</span>
+              <span class="life-stream-location"><i class="fa fa-map-marker-alt" aria-hidden="true"></i> 东京</span>
+            </div>
+          </div>
+        </div>
+        <span class="life-stream-badge">日常观察</span>
+      </header>
+
+      <div class="life-stream-body">
+        <p>今天给自己的观测站项目优化了汉化呈现。每天都在提PR。</p>
+      </div>
+
+      
+      <footer class="life-stream-footer">
+        <div class="life-stream-tags">
+          <span class="life-stream-tag">#日常</span>
+        </div>
+      </footer>
+    </article>
 
     <!-- 手记卡片: note-1788996476094 -->
     <article class="life-stream-card" data-category="observation">
@@ -528,7 +1366,7 @@
 <div class="portfolio-footer">
   <span data-site-i18n="footerCopyright">&copy; 2026 Lei Deng。我思故我在。</span>
   <span class="portfolio-footer-separator" aria-hidden="true"></span>
-  <span><a href="/about/" data-site-i18n="navAbout">关于我</a> · <a href="/projects/" data-site-i18n="navProjects">项目</a> · <a href="/event-radar/" data-site-i18n="radarLabel">观测站</a> · <a href="/atom.xml" data-site-i18n="rssLabel">RSS</a> · <a href="https://github.com/terazadl" target="_blank" rel="noopener" data-site-i18n="githubLabel">GitHub</a></span>
+  <span><a href="/about/" data-site-i18n="navAbout">关于我</a> · <a href="/projects/" data-site-i18n="navProjects">项目</a> · <a target="_blank" rel="noopener" href="https://radar.fintech101.org/" data-site-i18n="radarLabel">观测站</a> · <a href="/atom.xml" data-site-i18n="rssLabel">RSS</a> · <a href="https://github.com/terazadl" target="_blank" rel="noopener" data-site-i18n="githubLabel">GitHub</a></span>
 </div>
 
 
@@ -550,7 +1388,7 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script src="/js/content-index.js?v=20260910095744"></script>
+<script src="/js/content-index.js?v=20261231132201"></script>
 <script>
   (() => {
     const contentIndex = window.__SITE_CONTENT_INDEX__ || { entries: [], groups: [] };
@@ -574,8 +1412,8 @@
     const siteCopy = {
       ZH: {
         htmlLang: "zh-CN",
-        brandField: "政治经济 · 市场 · 技术",
-        navPolitics: "政经",
+        brandField: "随笔 · 读书 · 生活",
+        navEssays: "写作",
         navProjects: "项目",
         navLife: "生活",
         navTopics: "主题",
@@ -616,23 +1454,11 @@
         discussionTitle: "讨论",
         discussionPrompt: "欢迎留下想法、修正与不同意见。",
         discussionLogin: "可匿名留言，也可以注册账号管理自己的评论。",
-        weeklyChinaTitle: "中国政经周报",
-        weeklyJapanTitle: "日本政经周报",
-        weeklyIntro: "记录政治、财政、货币、产业与经济的实质变化。",
-        weeklyLatest: "最新号",
-        weeklyIssueList: "周报列表",
-        weeklyScopeLabel: "范围",
-        weeklyMonth: "2026年8月",
-        weeklyScope: "每周看什么",
-        weeklyChinaScope: "财政执行、货币政策、房地产信用、工业利润、AI 与产业政策，以及这些变化如何传导到企业和居民。",
-        weeklyJapanScope: "日本银行、日元与国债、财政税制、工资与通胀、产业政策，以及这些变化如何影响居民和企业。",
-        weeklyJapanAvailability: "中文、English、日本語版本均已发布。",
         radarChartTitle: "核心通胀回升幅度高于总项",
         radarChartSub: "东京 CPI：前值与本期实际值 · 单位：同比百分比",
         radarChartPrevious: "前值",
         radarChartActual: "本期",
         radarChartSource: "F12 哑铃对比 · 日本总务省统计局 · 2026年8月",
-        weeklyBack: "返回政经总览",
         about: {
           pageTitle: "关于我",
           aboutGreeting: "Hi！",
@@ -640,8 +1466,8 @@
           aboutHeadlineA: "金融经验，",
           aboutHeadlineB: "独立研究。",
           aboutTagline: "写给关心中国、日本与技术变迁的人。",
-          aboutLead: "我是 Lei Deng，有九年中国银行业信贷经验。这里的写作把我对信用、市场结构和数据的工作视角，与中国、日本政治经济及技术变迁的独立研究放在一起。",
-          aboutEducation: "目前在东京就读于早稻田大学 MSc in Finance 项目，以中文、English、日本語写作和编辑。",
+          aboutLead: "我是 Lei Deng，有九年中国银行业信贷经验。我对信用、市场结构和数据的工作视角，与中国、日本政治经济及技术变迁感兴趣。",
+          aboutEducation: "目前在东京就读于早稻田大学 MSc in Finance 。",
           aboutResearchTitle: "正在研究",
           aboutResearchOne: "日本产业转型、人口变化与政策制度",
           aboutResearchTwo: "银行产品、中央银行、市场结构与金融风险",
@@ -649,7 +1475,7 @@
           aboutSiteTitle: "这个站点",
           aboutSiteText: "中文是研究底稿入口；英文和日文面向不同读者分别编辑。同一篇研究的不同语言版本会合并在同一张文章卡中。并非每篇文章都有独立译本；未列出语言时，页面只提供原文或摘要。",
           aboutWorksTitle: "代表作品",
-          aboutWorkOne: "中国政经周报：财政支持走到前台",
+          aboutWorkOne: "换个时钟：三十岁以后，我重新学日语",
           aboutWorkTwo: "Polymarket观测站：从概率到可审计读数",
           aboutWorkThree: "百分之九十八为什么输给百分之八十三",
           aboutContactTitle: "联系",
@@ -659,8 +1485,8 @@
       },
       EN: {
         htmlLang: "en",
-        brandField: "Politics · Markets · Technology",
-        navPolitics: "Politics & Economy",
+        brandField: "Essays · Reading · Life",
+        navEssays: "Essays",
         navProjects: "Projects",
         navLife: "Life",
         navTopics: "Topics",
@@ -701,23 +1527,11 @@
         discussionTitle: "Discussion",
         discussionPrompt: "Comments, corrections, and disagreements are welcome.",
         discussionLogin: "Comment anonymously, or register an account to manage your comments.",
-        weeklyChinaTitle: "China Political Economy Weekly",
-        weeklyJapanTitle: "Japan Political Economy Weekly",
-        weeklyIntro: "A record of material changes in politics, fiscal policy, money, industry, and the economy.",
-        weeklyLatest: "LATEST",
-        weeklyIssueList: "ISSUES",
-        weeklyScopeLabel: "SCOPE",
-        weeklyMonth: "August 2026",
-        weeklyScope: "WHAT TO WATCH EACH WEEK",
-        weeklyChinaScope: "Fiscal execution, monetary policy, property credit, industrial profits, AI and industrial policy—and how they reach firms and households.",
-        weeklyJapanScope: "The Bank of Japan, the yen and JGBs, fiscal policy, wages and inflation, industrial policy—and their effects on households and firms.",
-        weeklyJapanAvailability: "Chinese, English, and Japanese editions are all available.",
         radarChartTitle: "Core inflation is running ahead of headline",
         radarChartSub: "Tokyo CPI: previous reading versus current actual · unit: y/y percent",
         radarChartPrevious: "Previous",
         radarChartActual: "Current",
         radarChartSource: "F12 Dumbbell Queue · Statistics Bureau of Japan · August 2026",
-        weeklyBack: "Back to Politics & Economy",
         about: {
           pageTitle: "About",
           aboutGreeting: "Hi！",
@@ -725,8 +1539,8 @@
           aboutHeadlineA: "Finance experience,",
           aboutHeadlineB: "independent research.",
           aboutTagline: "Writing for readers who follow China, Japan, and technological change.",
-          aboutLead: "I’m Lei Deng, with nine years of credit experience in Chinese banking. This site brings that perspective on credit, market structure, and data together with independent research on political economy and technological change across China and Japan.",
-          aboutEducation: "I am currently based in Tokyo, pursuing an MSc in Finance at Waseda University, and writing and editing in Chinese, English, and Japanese.",
+          aboutLead: "I’m Lei Deng, with nine years of credit experience in Chinese banking. I work from a perspective shaped by credit, market structure, and data, and I’m interested in the political economy and technological change of China and Japan.",
+          aboutEducation: "I’m currently in Tokyo, studying for an MSc in Finance at Waseda University.",
           aboutResearchTitle: "CURRENTLY RESEARCHING",
           aboutResearchOne: "Industrial transformation, demographics, and policy institutions in Japan",
           aboutResearchTwo: "Banking products, central banks, market structure, and financial risk",
@@ -734,7 +1548,7 @@
           aboutSiteTitle: "THIS SITE",
           aboutSiteText: "Chinese is the working language for research drafts; English and Japanese editions are edited for different readers. Translations of the same research are grouped into one article card. Not every article has a standalone translation; when no edition is listed, the original language or a summary is provided.",
           aboutWorksTitle: "SELECTED WORK",
-          aboutWorkOne: "China Political Economy Weekly: Fiscal support moves to the front",
+          aboutWorkOne: "Changing Clocks: Relearning Japanese After Thirty",
           aboutWorkTwo: "Polymarket Observatory: From probabilities to auditable readings",
           aboutWorkThree: "Why 98 percent loses to 83 percent",
           aboutContactTitle: "CONTACT",
@@ -744,8 +1558,8 @@
       },
       JA: {
         htmlLang: "ja",
-        brandField: "政治経済 · 市場 · テクノロジー",
-        navPolitics: "政経",
+        brandField: "随筆 · 読書 · 生活",
+        navEssays: "エッセイ",
         navProjects: "プロジェクト",
         navLife: "生活",
         navTopics: "テーマ",
@@ -786,23 +1600,11 @@
         discussionTitle: "ディスカッション",
         discussionPrompt: "ご意見、修正、異なる見解をお寄せください。",
         discussionLogin: "匿名でコメントするか、アカウントを登録してコメントを管理できます。",
-        weeklyChinaTitle: "中国政経ウィークリー",
-        weeklyJapanTitle: "日本政経ウィークリー",
-        weeklyIntro: "政治、財政、金融、産業、経済の実質的な変化の記録。",
-        weeklyLatest: "最新号",
-        weeklyIssueList: "記事一覧",
-        weeklyScopeLabel: "対象範囲",
-        weeklyMonth: "2026年8月",
-        weeklyScope: "毎週見るテーマ",
-        weeklyChinaScope: "財政執行、金融政策、不動産信用、工業利益、AI・産業政策が企業と家計にどう波及するか。",
-        weeklyJapanScope: "日本銀行、円と国債、財政・税制、賃金と物価、産業政策が家計と企業に与える影響。",
-        weeklyJapanAvailability: "中国語・英語・日本語の各版を公開しています。",
         radarChartTitle: "基調インフレの上昇幅が総合を上回る",
         radarChartSub: "東京CPI：前回と今回の実績 · 単位：前年比％",
         radarChartPrevious: "前回",
         radarChartActual: "今回",
         radarChartSource: "F12 Dumbbell Queue · 総務省統計局 · 2026年8月",
-        weeklyBack: "政経トップへ戻る",
         about: {
           pageTitle: "プロフィール",
           aboutGreeting: "Hi！",
@@ -810,8 +1612,8 @@
           aboutHeadlineA: "金融の経験、",
           aboutHeadlineB: "独立した研究。",
           aboutTagline: "中国、日本、そして技術の変化を追う人へ。",
-          aboutLead: "Lei Dengです。中国の銀行で9年間、信用業務に携わりました。信用、市場構造、データを見る実務の視点と、中国・日本の政治経済、技術変化に関する独立研究を、このサイトにまとめています。",
-          aboutEducation: "現在は東京を拠点に、早稲田大学でMSc in Financeを学び、中国語・英語・日本語で執筆と編集を行っています。",
+          aboutLead: "Lei Dengです。中国の銀行で9年間、信用業務に携わりました。信用、市場構造、データを見る実務の視点と、中国・日本の政治経済、技術変化に関心を持っています。",
+          aboutEducation: "現在は東京で、早稲田大学のMSc in Financeで学んでいます。",
           aboutResearchTitle: "研究テーマ",
           aboutResearchOne: "日本の産業転換、人口動態、政策・制度",
           aboutResearchTwo: "銀行商品、中央銀行、市場構造、金融リスク",
@@ -819,7 +1621,7 @@
           aboutSiteTitle: "このサイトについて",
           aboutSiteText: "中国語を研究の下書き言語とし、英語と日本語は読者に合わせて編集しています。同じ研究の各言語版は一つの記事カードにまとめています。すべての記事に独立した翻訳版があるわけではなく、表示がない場合は原文または要約のみです。",
           aboutWorksTitle: "主な記事",
-          aboutWorkOne: "中国政経週報：財政支援が前面に",
+          aboutWorkOne: "時計を変える：三十歳を過ぎてから日本語を学び直す",
           aboutWorkTwo: "Polymarket観測站：確率から監査可能な数値へ",
           aboutWorkThree: "なぜ98％は83％に負けるのか",
           aboutContactTitle: "連絡先",
@@ -869,10 +1671,8 @@
     const archiveLanguage = new URLSearchParams(window.location.search).get("lang");
     const isEssaysPage = window.location.pathname.startsWith("/essays/");
     const isAboutPage = window.location.pathname.startsWith("/about/");
-    const isWeeklyPage = window.location.pathname.startsWith("/china-weekly/")
-      || window.location.pathname.startsWith("/japan-weekly/");
     const activeLanguage = activePostEntry?.langCode || (
-      (isEssaysPage || isAboutPage || isWeeklyPage) && ["EN", "ZH", "JA"].includes(archiveLanguage)
+      (isEssaysPage || isAboutPage) && ["EN", "ZH", "JA"].includes(archiveLanguage)
         ? archiveLanguage
         : "ZH"
     );
@@ -894,12 +1694,6 @@
         if (value) node.textContent = value;
       });
     }
-    if (isWeeklyPage) {
-      const weeklyKey = window.location.pathname.startsWith("/china-weekly/")
-        ? "weeklyChinaTitle" : "weeklyJapanTitle";
-      document.title = copy[weeklyKey] + " — Lei Deng";
-    }
-
     // Keep the homepage observatory label honest even when the daily radar
     // snapshot is refreshed independently of the Hexo source branch. The
     // generic server-rendered fallback never claims an old date; after the
@@ -928,9 +1722,7 @@
       const edition = activeGroup?.languages?.find(language => language.code === code);
       const fallback = isAboutPage
         ? (code === "ZH" ? "/about/" : "/about/?lang=" + code)
-        : isWeeklyPage
-          ? (window.location.pathname + (code === "ZH" ? "" : "?lang=" + code))
-          : (code === "ZH" ? "/" : "/essays/?lang=" + code);
+        : (code === "ZH" ? "/" : "/essays/?lang=" + code);
       link.href = edition?.path || fallback;
       const isActive = code === activeLanguage;
       link.classList.toggle("is-active", isActive);
@@ -1401,10 +2193,7 @@
       latestList.querySelectorAll("[data-static-latest]").forEach(row => row.remove());
       const latestGroups = contentIndex.groups
         .filter(group => group.category !== "Notes")
-        // 周报已在首屏置顶展示，最新列表不再重复（与构建时静态列表一致）。
-        .filter(group => !group.key.startsWith("china-political-economy-weekly")
-          && !group.key.startsWith("japan-political-economy-weekly"))
-        .slice(0, 3);
+        .slice(0, 8);
 
       latestGroups.forEach(group => {
         const localizedEntry = localizedGroupEntry(group, activeLanguage) || group;
@@ -1418,15 +2207,7 @@
         date.textContent = group.date;
         const detail = document.createElement("span");
         detail.className = "research-cat-pill";
-        if (group.key.startsWith("china-political-economy-weekly")) {
-          detail.classList.add("is-china");
-          detail.textContent = "中国周报";
-        } else if (group.key.startsWith("japan-political-economy-weekly")) {
-          detail.classList.add("is-japan");
-          detail.textContent = "日本周报";
-        } else {
-          detail.textContent = copy.categoryLabels[group.category] || group.category;
-        }
+        detail.textContent = copy.categoryLabels[group.category] || group.category;
         meta.append(date, detail);
 
         if (group.languages.length > 1) {
@@ -1608,6 +2389,8 @@
       button.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
       button.classList.toggle("is-open", open);
       navigation.classList.toggle("is-open", open);
+      // US-2.4: dim + lock the page behind the open menu (see styles.styl).
+      document.body.classList.toggle("research-nav-open", open);
     };
 
     button.addEventListener("click", () => {
@@ -1620,6 +2403,13 @@
 
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") setOpen(false);
+    });
+
+    // US-2.4: a tap on the dimmed backdrop closes the menu.
+    document.addEventListener("click", event => {
+      if (button.getAttribute("aria-expanded") !== "true") return;
+      if (navigation.contains(event.target) || button.contains(event.target)) return;
+      setOpen(false);
     });
   })();
 
@@ -1650,6 +2440,94 @@
     if (!cheer) return;
     const count = cheer.textContent.match(/\d+/);
     cheer.textContent = count ? `共 ${count[0]} 篇文章，按年份归档` : "按年份归档";
+  })();
+
+  // Three-state theme switcher (light / auto / dark)
+  (() => {
+    const buttons = Array.from(document.querySelectorAll("[data-theme-choice]"));
+    if (!buttons.length) return;
+    const media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+    const applyTheme = (preference) => {
+      const isDark = preference === "dark" || (preference === "auto" && media && media.matches);
+      document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      document.documentElement.dataset.themePreference = preference;
+      document.documentElement.classList.toggle("dark", isDark);
+      buttons.forEach(btn => {
+        const active = btn.getAttribute("data-theme-choice") === preference;
+        btn.setAttribute("aria-checked", active ? "true" : "false");
+        btn.classList.toggle("is-active", active);
+      });
+    };
+
+    const saved = (() => {
+      try { return localStorage.getItem("color-scheme") || "light"; } catch (_) { return "light"; }
+    })();
+    applyTheme(saved);
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const choice = btn.getAttribute("data-theme-choice") || "auto";
+        try { localStorage.setItem("color-scheme", choice); } catch (_) {}
+        applyTheme(choice);
+      });
+    });
+
+    if (media && typeof media.addEventListener === "function") {
+      media.addEventListener("change", () => {
+        const pref = document.documentElement.dataset.themePreference || "auto";
+        if (pref === "auto") applyTheme("auto");
+      });
+    }
+  })();
+
+  // Back-to-top button with circular reading progress ring
+  (() => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "research-back-to-top";
+    btn.setAttribute("aria-label", "返回顶部");
+    btn.setAttribute("title", "返回顶部");
+    btn.setAttribute("aria-hidden", "true");
+    btn.tabIndex = -1;
+    const circumference = 2 * Math.PI * 18;
+    btn.innerHTML =
+      `<svg viewBox="0 0 40 40" class="research-back-to-top-ring" fill="none" aria-hidden="true">` +
+      `<circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" ` +
+      `stroke-dasharray="${circumference.toFixed(3)}" stroke-dashoffset="${circumference.toFixed(3)}"></circle>` +
+      `</svg>` +
+      `<svg viewBox="0 0 24 24" class="research-back-to-top-arrow" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">` +
+      `<path d="M12 19V5"></path><path d="m5 12 7-7 7 7"></path></svg>`;
+    document.body.appendChild(btn);
+
+    const ringCircle = btn.querySelector("circle");
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+      if (ringCircle) {
+        ringCircle.style.strokeDashoffset = (circumference * (1 - progress)).toFixed(3);
+      }
+      const visible = scrollTop > 240;
+      btn.classList.toggle("is-visible", visible);
+      btn.setAttribute("aria-hidden", visible ? "false" : "true");
+      btn.tabIndex = visible ? 0 : -1;
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   })();
 </script>
 

@@ -1221,7 +1221,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #6e05ff;
+  background: #5e7eff;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -3211,6 +3211,48 @@ body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body h3 {
   object-fit: contain;
   border-radius: 4px;
 }
+/* Plain markdown tables in posts: quiet "booktabs" styling. No zebra, no
+   vertical rules — a heavy top/bottom rule, a hairline under the header, and
+   hairline row separators. Component tables (weekly compare/radar, chart
+   fallbacks) manage their own layout. */
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) {
+  width: auto;
+  max-width: 100%;
+  margin: 1.8em auto;
+  border: none;
+  border-top: 2px solid var(--research-ink);
+  border-bottom: 2px solid var(--research-ink);
+  font-family: var(--research-sans);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--research-ink);
+}
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) th,
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) td {
+  border: none;
+  padding: 9px 20px 9px 0;
+  text-align: left;
+  vertical-align: top;
+}
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) thead th {
+  border-bottom: 1px solid var(--research-ink);
+  font-weight: 600;
+}
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) tbody tr:nth-of-type(odd),
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) tbody tr:hover {
+  background: transparent;
+}
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) tbody tr td {
+  border-bottom: 1px solid rgba(29,28,24,0.1);
+}
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) tbody tr:last-child td {
+  border-bottom: none;
+}
+/* Keep the leading column (dates, labels) on one line instead of breaking
+   mid-phrase on narrow screens. */
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body > table:not(.weekly-compare-table) td:first-child {
+  white-space: nowrap;
+}
 .post-body .article-img-link {
   display: block;
   margin: 24px auto;
@@ -4104,6 +4146,19 @@ a.research-profile-item:hover strong {
     border-bottom-color: var(--research-ink);
     max-height: 360px;
     opacity: 1;
+/* Short landscape viewports: keep the bottom links reachable while the
+       body scroll is locked by the backdrop. */
+    overflow-y: auto;
+  }
+  body.research-nav-open {
+    overflow: hidden;
+  }
+  body.research-nav-open::after {
+    background: rgba(29,28,24,0.35);
+    content: "";
+    inset: 0;
+    position: fixed;
+    z-index: 10;
   }
   .research-mobile-nav a {
     align-items: center;
@@ -4776,7 +4831,7 @@ body.portfolio-collection-page ul.breadcrumb {
     padding-left: 0;
     padding-right: 0;
   }
-  .portfolio-home-page .research-featured {
+  .portfolio-home-page .weekly-product-section {
     margin-top: 38px;
     order: 2;
   }
@@ -5454,11 +5509,19 @@ body.portfolio-collection-page ul.breadcrumb {
   border-color: var(--research-blue);
   color: var(--research-blue);
 }
+/* PRD 2026-09-10 US-1: one featured brief on the homepage first screen at
+   every viewport. The second country collapses to the 同步推送 link row
+   below; desktop no longer shows two full cards side by side. */
 .weekly-dual-briefs {
   display: grid;
   gap: 24px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   margin-bottom: 20px;
+}
+/* Homepage only: hide the Japan full card (it stays visible on the
+   /politics-economy/ hub, which uses .politics-dual-grid instead). */
+.weekly-dual-briefs .weekly-brief-card.is-japan {
+  display: none;
 }
 .weekly-brief-card {
   background: var(--weekly-card-bg);
@@ -5478,6 +5541,14 @@ body.portfolio-collection-page ul.breadcrumb {
 }
 .weekly-brief-card.is-japan {
   border-top: 4px solid var(--weekly-japan);
+}
+/* SITES-40: featured essay card reuses the brief-card skeleton with a
+   neutral blue accent instead of the retired china/japan weekly accents. */
+.weekly-brief-card.is-essay {
+  border-top: 4px solid var(--research-blue);
+}
+.weekly-brief-card.is-essay .weekly-brief-kicker {
+  color: var(--research-blue);
 }
 .weekly-brief-header {
   align-items: center;
@@ -5538,11 +5609,12 @@ body.portfolio-collection-page ul.breadcrumb {
   min-height: 44px;
   padding: 10px 0;
 }
-/* R5b: second brief collapsed to a quiet push row on small screens
-   (desktop keeps the two-card grid, so this row is hidden there). */
+/* R5b / PRD 2026-09-10 US-1: the second brief is always a quiet push row —
+   on phones and on desktop. The full Japan card stays available on
+   /politics-economy/ and /japan-weekly/. */
 .weekly-brief-link-row {
   border-top: 1px dashed var(--research-line);
-  display: none;
+  display: block;
   margin: -8px 4px 24px;
 }
 .weekly-brief-link-row a {
@@ -6271,14 +6343,7 @@ body.portfolio-collection-page ul.breadcrumb {
     gap: 10px;
   }
   .weekly-dual-briefs {
-    grid-template-columns: 1fr;
     gap: 16px;
-  }
-  .weekly-brief-card.is-japan {
-    display: none;
-  }
-  .weekly-brief-link-row {
-    display: block;
   }
   .weekly-brief-card {
     padding: 22px 20px 20px;
@@ -7490,4 +7555,569 @@ body.portfolio-collection-page ul.breadcrumb {
 .politics-stream-footer .project-link-ghost:hover {
   color: var(--research-blue, #2f55d4);
   transform: translateX(3px);
+}
+/* --- Weekly event grammar: status capsules, four-field fields, watchlist follow-up ---
+   Render-time markup comes from scripts/weekly-event-grammar.js. Drafts stay
+   plain markdown; the semantic classes are emitted for published posts, so the
+   vocabulary (事实/研判/观察点, Analysis / Watch next, 重要性（分析判断）) and the
+   state capsules render identically across editions. */
+:root {
+  --weekly-status-delivered-fg: #2e6b4c;
+  --weekly-status-delivered-bg: #e6f0ea;
+  --weekly-status-pending-fg: #99691f;
+  --weekly-status-pending-bg: #f6eedd;
+  --weekly-status-media-fg: #736e62;
+  --weekly-status-media-bg: #efede7;
+  --weekly-status-scenario-fg: #5d4a8a;
+  --weekly-status-scenario-bg: #efebf6;
+  --weekly-status-neutral-fg: #6f6b62;
+  --weekly-status-neutral-bg: #f0eee8;
+  --weekly-status-partial-fg: #99691f;
+  --weekly-status-partial-bg: #f6eedd;
+  --weekly-status-missed-fg: #a03a32;
+  --weekly-status-missed-bg: #f6e9e6;
+  --weekly-status-tracking-fg: #2f55d4;
+  --weekly-status-tracking-bg: #e9edf9;
+}
+.weekly-event-status {
+  align-items: baseline;
+  display: flex;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 16px;
+}
+.weekly-status,
+.weekly-followup-state {
+  border-radius: 99px;
+  display: inline-block;
+  font-family: var(--research-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  padding: 5px 11px;
+  text-transform: uppercase;
+}
+.weekly-status.is-confirmed,
+.weekly-followup-state.is-delivered {
+  background: var(--weekly-status-delivered-bg);
+  color: var(--weekly-status-delivered-fg);
+}
+.weekly-status.is-pending,
+.weekly-followup-state.is-partial {
+  background: var(--weekly-status-pending-bg);
+  color: var(--weekly-status-pending-fg);
+}
+.weekly-status.is-media {
+  background: var(--weekly-status-media-bg);
+  color: var(--weekly-status-media-fg);
+}
+.weekly-status.is-scenario {
+  background: var(--weekly-status-scenario-bg);
+  color: var(--weekly-status-scenario-fg);
+}
+.weekly-status.is-neutral {
+  background: var(--weekly-status-neutral-bg);
+  color: var(--weekly-status-neutral-fg);
+}
+.weekly-followup-state.is-missed {
+  background: var(--weekly-status-missed-bg);
+  color: var(--weekly-status-missed-fg);
+}
+.weekly-followup-state.is-tracking {
+  background: var(--weekly-status-tracking-bg);
+  color: var(--weekly-status-tracking-fg);
+}
+.weekly-status-meta {
+  color: var(--research-muted);
+  font-family: var(--research-sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.weekly-event-fields {
+  margin: 18px 0 26px;
+}
+.weekly-event-tag {
+  display: block;
+  font-family: var(--research-sans);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+.weekly-event-fact {
+  margin: 0 0 16px;
+}
+.weekly-event-fact .weekly-event-tag {
+  color: var(--research-muted);
+}
+.weekly-event-judgment {
+  border-left: 4px solid var(--weekly-china);
+  margin: 0 0 16px;
+  padding: 2px 0 2px 16px;
+}
+.weekly-event-judgment .weekly-event-tag {
+  color: var(--weekly-china);
+}
+.weekly-event-fields.is-japan .weekly-event-judgment,
+.weekly-event-judgment.is-japan {
+  border-left-color: var(--weekly-japan);
+}
+.weekly-event-fields.is-japan .weekly-event-judgment .weekly-event-tag,
+.weekly-event-judgment.is-japan .weekly-event-tag {
+  color: var(--weekly-japan);
+}
+.weekly-event-judgment p {
+  margin: 0;
+}
+.weekly-event-watch {
+  border-top: 1px dashed var(--research-line);
+  margin: 0 0 14px;
+  padding-top: 12px;
+}
+.weekly-event-watch .weekly-event-tag {
+  color: var(--research-blue);
+}
+.weekly-event-watch p {
+  font-family: var(--research-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+  padding-left: 16px;
+  position: relative;
+}
+.weekly-event-watch p::before {
+  color: var(--research-blue);
+  content: "▸";
+  font-size: 13px;
+  left: 0;
+  position: absolute;
+  top: 0.15em;
+}
+.weekly-event-source {
+  color: var(--research-muted);
+  font-family: var(--research-sans);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+.weekly-event-source a {
+  border-bottom: 1px solid var(--research-line);
+  color: var(--research-muted);
+  text-decoration: none;
+}
+.weekly-event-source a:hover {
+  border-color: var(--research-blue);
+  color: var(--research-blue);
+}
+/* Watchlist follow-up panel: answer to the previous issue's 下周观察清单. */
+.weekly-followup-list {
+  background: var(--weekly-card-bg);
+  border: 1px solid var(--weekly-card-border);
+  border-left: 3px solid var(--research-blue);
+  list-style: none;
+  margin: 18px 0 30px;
+  padding: 6px 22px 12px;
+}
+.weekly-followup {
+  align-items: baseline;
+  border-bottom: 1px dashed var(--research-line);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: auto 1fr;
+  list-style: none;
+  padding: 11px 0;
+}
+.weekly-followup:last-child {
+  border-bottom: 0;
+}
+.weekly-followup-text {
+  color: #403d36;
+  font-family: var(--research-sans);
+  font-size: 14px;
+  line-height: 1.65;
+}
+/* Category pills for the homepage latest list (09-07 weekly publish). */
+.research-cat-pill {
+  border-radius: 3px;
+  display: inline-block;
+  font-family: var(--research-sans);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+}
+.research-cat-pill.is-china {
+  background: rgba(179,89,34,0.12);
+  border: 1px solid rgba(179,89,34,0.25);
+  color: #b35922;
+}
+.research-cat-pill.is-japan {
+  background: rgba(58,90,107,0.12);
+  border: 1px solid rgba(58,90,107,0.25);
+  color: #3a5a6b;
+}
+/* ============================================================================
+   2026 Editorial Refresh (inspired by suenyiyang.com):
+   1. Flexoki paper/ink light & dark theme tokens + three-state switcher
+   2. LXGW WenKai reading serif + IBM Plex Mono tabular dates + 38-44rem measure
+   3. Sticky frosted header + circular progress back-to-top button
+   4. Year-seal watermark + minimalist latest writing rows
+   ============================================================================ */
+:root {
+  --research-paper: #f5f1e8;
+  --research-ink: #1d1c18;
+  --research-muted: #706a60;
+  --research-line: #a8a092;
+  --research-surface: #eeeae2;
+  --research-surface-hover: #fbf9f5;
+  --research-blue: #2f55d4;
+  --research-blue-hover: #2144bd;
+  --research-reading-serif: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", Georgia, serif;
+  --research-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --portfolio-paper: var(--research-paper);
+  --portfolio-ink: var(--research-ink);
+  --portfolio-muted: var(--research-muted);
+  --portfolio-rule: var(--research-line);
+  --portfolio-blue: var(--research-blue);
+  --portfolio-blue-dark: var(--research-blue-hover);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --research-paper: #100f0f;
+  --research-ink: #cecdc3;
+  --research-muted: #878580;
+  --research-line: #343331;
+  --research-surface: #1c1b1a;
+  --research-surface-hover: #242321;
+  --research-blue: #4385be;
+  --research-blue-hover: #66a0d2;
+  --portfolio-paper: var(--research-paper);
+  --portfolio-ink: var(--research-ink);
+  --portfolio-muted: var(--research-muted);
+  --portfolio-rule: var(--research-line);
+  --portfolio-blue: var(--research-blue);
+  --portfolio-blue-dark: var(--research-blue-hover);
+}
+body {
+  background: var(--research-paper);
+  color: var(--research-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+/* Sticky frosted header */
+header.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(245,241,232,0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+html[data-theme="dark"] header.header {
+  background: rgba(16,15,15,0.86);
+}
+.research-site-header {
+  min-height: 76px;
+}
+.research-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+/* Three-state theme switcher */
+.research-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: var(--research-surface);
+  border: 1px solid var(--research-line);
+}
+.research-theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--research-muted);
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.research-theme-switch button:hover {
+  color: var(--research-ink);
+}
+.research-theme-switch button.is-active {
+  background: var(--research-paper);
+  color: var(--research-ink);
+  box-shadow: 0 1px 3px rgba(16,15,15,0.14);
+}
+html[data-theme="dark"] .research-theme-switch button.is-active {
+  background: #282726;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+}
+/* Reading typography & focused measure on article pages */
+body:not(.portfolio-home-page):not(.portfolio-about-page):not(.portfolio-collection-page):not(.portfolio-essays-page) .main-inner {
+  max-width: 44rem;
+}
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body {
+  color: var(--research-ink);
+  font-family: var(--research-reading-serif);
+  font-size: 1.125rem;
+  line-height: 1.88;
+}
+.research-latest-meta time,
+.weekly-brief-date,
+.post-meta time {
+  font-family: var(--research-mono);
+  font-variant-numeric: tabular-nums;
+}
+/* Minimalist year-seal watermark + cleaner latest list */
+.research-latest-seal-wrap {
+  position: relative;
+}
+.research-year-seal {
+  position: absolute;
+  top: -3.4rem;
+  right: 9.5rem;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  opacity: 0.08;
+}
+html[data-theme="dark"] .research-year-seal {
+  opacity: 0.11;
+}
+.research-year-seal-frame {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px 4px;
+  padding: 6px 8px;
+  border: 2px solid var(--research-ink);
+  border-radius: 4px;
+  font-family: var(--research-reading-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--research-ink);
+  letter-spacing: 0.04em;
+}
+.research-latest-seal-wrap .research-latest-list {
+  position: relative;
+  z-index: 1;
+}
+.research-latest-list .research-latest-row {
+  border-top: 1px solid var(--research-line);
+  padding: 20px 10px;
+}
+.research-latest-list .research-latest-row:hover {
+  background: var(--research-surface-hover);
+}
+/* Dark mode surface & text adjustments */
+html[data-theme="dark"] .weekly-brief-card,
+html[data-theme="dark"] .research-topic-card,
+html[data-theme="dark"] .weekly-brief-link-row a,
+html[data-theme="dark"] .weekly-viz-bar {
+  background: var(--research-surface);
+  border-color: var(--research-line);
+}
+html[data-theme="dark"] .weekly-brief-card:hover,
+html[data-theme="dark"] .research-topic-card:hover,
+html[data-theme="dark"] .weekly-brief-link-row a:hover {
+  background: var(--research-surface-hover);
+}
+html[data-theme="dark"] .research-cat-pill {
+  background: var(--research-surface);
+  color: var(--research-ink);
+  border: 1px solid var(--research-line);
+}
+html[data-theme="dark"] .post-body blockquote,
+html[data-theme="dark"] .post-body .abstract,
+html[data-theme="dark"] .abstract {
+  background: var(--research-surface);
+  border-left-color: var(--research-blue);
+  color: var(--research-ink);
+}
+/* Hide NexT's built-in back-to-top so only the progress-ring button renders */
+.back-to-top {
+  display: none !important;
+}
+/* Minimalist single-column homepage & header (matching suenyiyang.com) */
+header.header {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.375rem;
+}
+.research-brand-divider,
+.research-brand-field,
+.research-github-link,
+.research-language-label {
+  display: none !important;
+}
+.research-brand-name {
+  font-size: 1.35rem;
+}
+.research-desktop-nav {
+  gap: 1.5rem;
+  margin-left: 2rem;
+}
+.portfolio-home-page .main-inner {
+  max-width: 46rem;
+  padding: 0 1.375rem;
+}
+.research-hero-intro {
+  padding: 2.5rem 0 1.25rem;
+}
+.research-hero-intro h1 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  margin: 0;
+}
+.research-hero-intro > p {
+  margin: 0.6rem 0 0;
+  font-size: 0.95rem;
+  color: var(--research-muted);
+}
+.research-latest {
+  margin-top: 2rem;
+}
+.research-latest-list {
+  margin-top: 0.75rem;
+}
+.research-latest-list .research-latest-row {
+  display: grid !important;
+  grid-template-columns: 6.5rem minmax(0, 1fr) !important;
+  gap: 0.35rem 1.25rem !important;
+  align-items: start;
+  border-top: 0 !important;
+  border-bottom: 1px solid transparent;
+  padding: 1.1rem 0.5rem !important;
+  border-radius: 6px;
+}
+.research-latest-list .research-latest-row .research-latest-meta time {
+  white-space: nowrap;
+}
+.research-latest-list .research-latest-row .research-latest-meta {
+  grid-column: 1;
+  grid-row: 1/span 2;
+  padding-top: 0.25rem;
+}
+.research-latest-list .research-latest-row h3 {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--research-reading-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.research-latest-list .research-latest-row > p {
+  grid-column: 2;
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--research-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.research-latest-list .research-cat-pill,
+.research-latest-list .research-latest-language-links,
+.research-latest-list .research-arrow-link {
+  display: none !important;
+}
+@media (max-width: 640px) {
+  .research-latest-list .research-latest-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0.25rem !important;
+  }
+  .research-latest-list .research-latest-row .research-latest-meta {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .research-latest-list .research-latest-row h3,
+  .research-latest-list .research-latest-row > p {
+    grid-column: 1;
+  }
+}
+.research-hero-intro {
+  padding-top: 24px;
+}
+html[data-theme="dark"] .post-body pre,
+html[data-theme="dark"] .post-body code {
+  background: var(--research-surface);
+  color: var(--research-ink);
+}
+html[data-theme="dark"] .research-mobile-nav {
+  background: var(--research-paper);
+  border-color: var(--research-line);
+}
+html[data-theme="dark"] .research-menu-button span {
+  background: var(--research-ink);
+}
+/* Back-to-top button with circular reading progress */
+.research-back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--research-surface);
+  color: var(--research-muted);
+  box-shadow: 0 4px 16px rgba(16,15,15,0.1);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.research-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.research-back-to-top:hover {
+  color: var(--research-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16,15,15,0.14);
+}
+html[data-theme="dark"] .research-back-to-top {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+}
+.research-back-to-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.research-back-to-top-ring circle {
+  color: var(--research-blue);
+}
+.research-back-to-top-arrow {
+  width: 18px;
+  height: 18px;
+}
+@media (max-width: 760px) {
+  .research-header-controls {
+    gap: 8px;
+  }
+  .research-back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+  }
 }
