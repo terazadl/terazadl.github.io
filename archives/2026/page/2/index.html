@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/tera-favicon-16.png">
   <link rel="manifest" href="/images/site.webmanifest">
 
-<link rel="stylesheet" href="/css/main.css?v=20270101113630">
+<link rel="stylesheet" href="/css/main.css?v=20270101113922">
 
 
 
@@ -123,10 +123,9 @@
   </a>
 
   <nav class="research-desktop-nav" aria-label="主导航" data-site-i18n-aria="mainNav">
-    <a href="/essays/" data-nav-root="essays" data-site-i18n="navEssays">写作</a>
+    <a href="/" data-nav-root="latest">文章</a>
     <a href="/projects/" data-nav-root="projects" data-site-i18n="navProjects">项目</a>
-    <a href="/life/" data-nav-root="life" data-site-i18n="navLife">生活</a>
-    <a href="/topics/" data-nav-root="topics" data-site-i18n="navTopics">主题</a>
+    <a href="/life/" data-nav-root="life">随手记</a>
     <a href="/about/" data-nav-root="about" data-site-i18n="navAbout">关于我</a>
   </nav>
 
@@ -176,10 +175,9 @@
       <a href="/essays/?lang=EN" data-language-link="EN" title="English">English</a>
       <a href="/essays/?lang=JA" data-language-link="JA" title="日本語">日本語</a>
     </div>
-    <a href="/essays/" data-site-i18n="navEssays">写作</a>
+    <a href="/">文章</a>
     <a href="/projects/" data-site-i18n="navProjects">项目</a>
-    <a href="/life/" data-site-i18n="navLife">生活</a>
-    <a href="/topics/" data-site-i18n="navTopics">主题</a>
+    <a href="/life/">随手记</a>
     <a href="/about/" data-site-i18n="navAbout">关于我</a>
     <a href="https://github.com/terazadl" target="_blank" rel="noopener">
       <span data-site-i18n="codeLabel">代码</span> <i class="fa fa-external-link-alt" aria-hidden="true"></i>
@@ -222,33 +220,13 @@
   <div class="post-block">
     <div class="post-content">
       <div class="collection-title">
-        <span class="collection-header">嗯..! 目前共计 15 篇日志。 继续努力。</span>
+        <span class="collection-header">嗯..! 目前共计 14 篇日志。 继续努力。</span>
       </div>
 
       
     <div class="collection-year">
-      <span class="collection-header">2026<span class="collection-year-count">15</span></span>
+      <span class="collection-header">2026<span class="collection-year-count">14</span></span>
     </div>
-
-  <article itemscope itemtype="http://schema.org/Article">
-    <header class="post-header">
-      <div class="post-meta-container">
-        <time itemprop="dateCreated"
-              datetime="2026-02-11T23:58:00+09:00"
-              content="2026-02-11">
-          02-11
-        </time>
-      </div>
-
-      <div class="post-title">
-          <a class="post-title-link" href="/2026/02/two-broken-economic-conventions/" itemprop="url">
-            <span itemprop="name">两条被挑战的经济学"常识"</span>
-          </a>
-      </div>
-
-      
-    </header>
-  </article>
 
   <article itemscope itemtype="http://schema.org/Article">
     <header class="post-header">
@@ -370,7 +348,7 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script src="/js/content-index.js?v=20270101113630"></script>
+<script src="/js/content-index.js?v=20270101113922"></script>
 <script>
   (() => {
     const contentIndex = window.__SITE_CONTENT_INDEX__ || { entries: [], groups: [] };
@@ -1174,8 +1152,7 @@
     if (latestList && contentIndex.groups.length) {
       latestList.querySelectorAll("[data-static-latest]").forEach(row => row.remove());
       const latestGroups = contentIndex.groups
-        .filter(group => group.category !== "Notes")
-        .slice(0, 8);
+        .filter(group => group.category !== "Notes");
 
       latestGroups.forEach(group => {
         const localizedEntry = localizedGroupEntry(group, activeLanguage) || group;
@@ -1215,6 +1192,22 @@
         const description = document.createElement("p");
         description.textContent = localizedEntry.description || group.description;
 
+        const postTags = (localizedEntry.tags && localizedEntry.tags.length)
+          ? localizedEntry.tags
+          : (group.tags || []);
+        let tagsWrap = null;
+        if (postTags.length) {
+          tagsWrap = document.createElement("div");
+          tagsWrap.className = "research-latest-tags";
+          postTags.forEach(tag => {
+            const chip = document.createElement("a");
+            chip.className = "research-tag-chip";
+            chip.href = tag.path;
+            chip.textContent = `#${tag.name}`;
+            tagsWrap.appendChild(chip);
+          });
+        }
+
         const readLink = document.createElement("a");
         readLink.className = "research-arrow-link";
         readLink.href = localizedEntry.path || group.primaryPath;
@@ -1224,7 +1217,9 @@
         icon.setAttribute("aria-hidden", "true");
         readLink.appendChild(icon);
 
-        row.append(meta, heading, description, readLink);
+        row.append(meta, heading, description);
+        if (tagsWrap) row.appendChild(tagsWrap);
+        row.appendChild(readLink);
         latestList.appendChild(row);
       });
     }
