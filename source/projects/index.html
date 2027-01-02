@@ -1,98 +1,113 @@
 ---
 layout: page
 title: 项目
-description: 平时写的小工具、数据实验与代码。
+description: Tools, data experiments, and empirical research.
 comments: false
 toc: false
 header: false
 permalink: /projects/
 ---
 
-<script>document.body.classList.add('portfolio-collection-page');</script>
+<script>document.body.classList.add('portfolio-collection-page', 'portfolio-projects-page');</script>
 
-<div class="portfolio-collection">
-  <p class="portfolio-kicker">PROJECTS</p>
-  <h1>项目</h1>
-  <p class="portfolio-collection-intro">记录平时写的小工具、数据实验与代码。</p>
+<section class="project-index-page" aria-labelledby="projects-heading">
+  <header class="project-index-header">
+    <h1 id="projects-heading">项目</h1>
+    <p class="project-index-intro">Tools, data experiments, and empirical research.</p>
+  </header>
 
-  <!-- 产品卡片流 (Showcase Cards) -->
-  <div class="project-showcase-container">
+  <div class="project-index-list">
 
-    <!-- 项目 1：Polymarket 观测站 -->
-    <article class="project-card">
-      <header class="project-card-header">
-        <div class="project-card-badges">
-          <span class="project-status-pill is-live">
-            <span class="project-status-dot"></span> 持续更新 · Live
-          </span>
-          <span class="project-type-tag">Web Data Tool · Vibe Coding</span>
+    <!-- 1. Tri-Master US (2027.01) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2027-01">2027.01</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://stock.fintech101.org/?lang=en" target="_blank" rel="noopener">
+              Tri-Master US<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-live" aria-hidden="true"></span>Live · US Equities</span>
         </div>
-      </header>
-
-      <h2 class="project-card-title">
-        <a href="https://radar.fintech101.org/">Polymarket 观测站</a>
-      </h2>
-      
-      <p class="project-card-desc">
-        面向中文读者的预测市场观测站。精选财经相关事件，打开就能查看概率和每日变化。
-      </p>
-
-      <div class="project-card-actions">
-        <a href="https://radar.fintech101.org/" class="project-btn-primary">
-          查看观测站 <i class="fa fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a href="/2026/08/building-polymarket-observatory-for-chinese-users/" class="project-btn-secondary">
-          <i class="fa fa-file-alt" aria-hidden="true"></i> 项目手记
-        </a>
-        <a href="https://github.com/terazadl/event-probability-radar" target="_blank" rel="noopener" class="project-link-ghost">
-          <i class="fab fa-github" aria-hidden="true"></i> GitHub Repo <i class="fa fa-external-link-alt" aria-hidden="true"></i>
-        </a>
+        <p class="project-index-desc">
+          Minimalist S&amp;P 500 fundamental &amp; crowding terminal built on SEC EDGAR XBRL (TTM) and FRED — SBC-adjusted FCF, reverse-DCF hurdles, and a live 3-lens AI debate.
+        </p>
+        <div class="project-index-links">
+          <a href="https://stock.fintech101.org/?lang=en" target="_blank" rel="noopener">stock.fintech101.org</a>
+          <a href="https://github.com/terazadl/stock-fintech101" target="_blank" rel="noopener">Product Page</a>
+        </div>
       </div>
     </article>
 
-    <!-- 项目 2：Bitcoin 风险与宏观对冲研究 -->
-    <article class="project-card">
-      <header class="project-card-header">
-        <div class="project-card-badges">
-          <span class="project-status-pill is-active">
-            <span class="project-status-dot"></span> 量化回测 · Research Repo
-          </span>
-          <span class="project-type-tag">Quant & Empirical Finance</span>
+    <!-- 2. Reader (2027.01) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2027-01">2027.01</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://github.com/terazadl/shuping-reader" target="_blank" rel="noopener">
+              Reader<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-live" aria-hidden="true"></span>Open Source · macOS</span>
         </div>
-      </header>
-
-      <h2 class="project-card-title">
-        <a href="/2026/07/is-bitcoin-digital-gold/">Bitcoin 风险研究：跨周期因子指纹与避险属性归因</a>
-      </h2>
-
-      <p class="project-card-desc">
-        独立开源量化研究项目（<code>btc-risk-research</code>）。包含 3 个完整执行的 Jupyter Notebooks，利用滚动相关性、通胀敏感度回归与风险匹配投资组合，实证检验加密资产在宏观流动性收紧与地缘冲击下的真实表现。提供离线验证套件与数据清单。
-      </p>
-
-      <div class="project-card-media">
-        <img src="/images/digital-gold-safe-haven.png" alt="数字黄金避险属性回测分析" loading="lazy">
-      </div>
-
-      <div class="project-card-actions">
-        <a href="/2026/07/is-bitcoin-digital-gold/" class="project-btn-primary">
-          阅读研究文章 <i class="fa fa-arrow-right" aria-hidden="true"></i>
-        </a>
-        <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener" class="project-link-ghost">
-          <i class="fab fa-github" aria-hidden="true"></i> GitHub Repo (Notebooks & Data) <i class="fa fa-external-link-alt" aria-hidden="true"></i>
-        </a>
+        <p class="project-index-desc">
+          Local macOS ebook reader supporting PDF, EPUB, MOBI, and AZW3 with multi-language Gemini TTS narration, offline voice annotations, reading cards, and Obsidian sync.
+        </p>
+        <div class="project-index-links">
+          <a href="https://github.com/terazadl/shuping-reader" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </div>
       </div>
     </article>
 
-    <!-- GitHub 更多实验引导卡 -->
-    <div class="project-github-box">
-      <div>
-        <h3 style="margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--portfolio-ink);">更多代码与实验 · GitHub</h3>
-        <p style="margin: 0; font-size: 13px; color: var(--portfolio-muted);">平时写的一些脚本、小工具与代码实验。</p>
+    <!-- 3. Polymarket Observatory (2026.09) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2026-09">2026.09</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://radar.fintech101.org/" target="_blank" rel="noopener">
+              Polymarket Observatory<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-live" aria-hidden="true"></span>Live · Web Tool</span>
+        </div>
+        <p class="project-index-desc">
+          Read-only prediction market tracker curating macro and financial events with live implied probabilities, daily shifts, and clear resolution sources.
+        </p>
+        <div class="project-index-links">
+          <a href="https://radar.fintech101.org/" target="_blank" rel="noopener">radar.fintech101.org</a>
+          <a href="/2026/08/building-polymarket-observatory-for-chinese-users/">Build Notes (ZH)</a>
+        </div>
       </div>
-      <a href="https://github.com/terazadl" target="_blank" rel="noopener" class="project-btn-secondary">
-        <i class="fab fa-github" aria-hidden="true"></i> 访问 GitHub @terazadl <i class="fa fa-external-link-alt" aria-hidden="true"></i>
-      </a>
-    </div>
+    </article>
+
+    <!-- 4. Bitcoin Risk Research (2026.08) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2026-08">2026.08</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener">
+              Bitcoin Risk Research<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-research" aria-hidden="true"></span>Research · Quant</span>
+        </div>
+        <p class="project-index-desc">
+          Three reproducible Jupyter notebooks testing Bitcoin's rolling equity co-movement, inflation sensitivity, and safe-haven claims across liquidity tightening and geopolitical shocks.
+        </p>
+        <div class="project-index-links">
+          <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener">Notebooks &amp; Data</a>
+        </div>
+      </div>
+    </article>
 
   </div>
-</div>
+
+  <footer class="project-index-foot">
+    <span>More scripts &amp; experiments on</span>
+    <a href="https://github.com/terazadl" target="_blank" rel="noopener">github.com/terazadl ↗</a>
+  </footer>
+</section>
