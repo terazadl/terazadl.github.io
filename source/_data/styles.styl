@@ -178,8 +178,7 @@ header.header > .site-nav {
 
 .portfolio-intro h1,
 .portfolio-featured h2,
-.portfolio-section-heading h2,
-.portfolio-about h1 {
+.portfolio-section-heading h2 {
   font-family: "Noto Serif SC", Georgia, "Times New Roman", serif;
   text-rendering: optimizeLegibility;
 }
@@ -256,13 +255,6 @@ header.header > .site-nav {
   margin: 0 0 14px;
   text-transform: uppercase;
   opacity: 0.85;
-}
-
-.portfolio-about > .portfolio-kicker {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  margin-bottom: 30px;
 }
 
 .portfolio-featured h2 {
@@ -406,122 +398,85 @@ header.header > .site-nav {
 }
 
 .portfolio-about-page .main-inner {
-  box-sizing: border-box;
-  max-width: 1120px;
-  padding-bottom: 90px;
-  padding-top: 72px;
-  width: calc(100% - 96px);
+  margin-inline: auto;
+  max-width: 46rem;
+  padding: clamp(2.25rem, 6vw, 4rem) 0 clamp(3.5rem, 8vw, 5rem);
+  width: calc(100% - 40px);
 }
 
 .portfolio-about-page .post-block {
   background: transparent;
   box-shadow: none;
+  padding: 0;
 }
 
-.portfolio-about-page .post-header {
+.portfolio-about-page .post-header,
+.portfolio-about-page ul.breadcrumb {
   display: none;
 }
 
 .portfolio-about {
-  color: var(--portfolio-ink);
+  color: var(--research-ink);
+  text-align: left;
 }
 
-.portfolio-about-identity {
-  align-items: center;
-  display: flex;
-  gap: 28px;
-  margin-bottom: 52px;
-}
-
-.portfolio-about-identity img,
-.portfolio-about-monogram {
-  border: 1px solid var(--portfolio-rule);
-  display: block;
-  height: 96px;
-  object-fit: cover;
-  width: 96px;
-}
-
-.portfolio-about-monogram {
-  align-items: center;
-  background: var(--portfolio-paper);
-  color: var(--portfolio-ink);
-  display: flex;
-  font-family: "Libre Caslon Display", Georgia, serif;
-  font-size: 42px;
-  justify-content: center;
-  letter-spacing: -.08em;
-  line-height: 1;
-  padding-right: .08em;
-}
-
-.portfolio-about-identity h1 {
-  font-size: clamp(45px, 5vw, 66px);
+.portfolio-about header h1 {
+  font-family: var(--research-display);
+  font-size: clamp(2.125rem, 5vw, 3rem);
   font-weight: 600;
-  letter-spacing: -.045em;
-  line-height: 1.08;
-  margin: 0 0 63px;
-  max-width: 780px;
+  letter-spacing: -.025em;
+  line-height: 1.15;
+  margin: 0 0 1rem;
 }
 
-.portfolio-about-tagline {
-  color: var(--portfolio-muted);
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 18px;
-  margin: -36px 0 0;
-}
-
-.portfolio-about-grid {
-  border-top: 1px solid var(--portfolio-ink);
-  display: grid;
-  gap: 70px;
-  grid-template-columns: 1.1fr .9fr;
-  padding-top: 38px;
-}
-
-.portfolio-about-lead {
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 21px;
+.portfolio-about .portfolio-about-bio {
+  font-family: var(--research-serif);
+  font-size: clamp(1.125rem, 2.5vw, 1.3125rem);
   line-height: 1.65;
-}
-
-.portfolio-about-lead p:first-child {
-  margin-top: 0;
-}
-
-.portfolio-about-details {
-  color: #44413a;
-}
-
-.portfolio-about-details section {
-  border-bottom: 1px solid var(--portfolio-rule);
-  margin-bottom: 27px;
-  padding-bottom: 24px;
-}
-
-.portfolio-about-details h2 {
-  color: var(--portfolio-ink);
-  font-size: 12px;
-  letter-spacing: .1em;
-  margin: 0 0 15px;
-  text-transform: uppercase;
-}
-
-.portfolio-about-details p,
-.portfolio-about-details li {
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.portfolio-about-details ul {
   margin: 0;
-  padding-left: 19px;
+  max-width: 49ch;
 }
 
-.portfolio-about-actions {
+.portfolio-about-writing {
+  margin-top: 2.5rem;
+}
+
+.portfolio-about .portfolio-about-writing h2 {
+  color: var(--research-muted);
+  font-family: var(--research-sans);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 0 0 .5rem;
+}
+
+.portfolio-about .portfolio-about-links {
+  display: grid;
+  gap: .25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-body .portfolio-about a {
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--research-line);
+  text-underline-offset: .2em;
+}
+
+.post-body .portfolio-about a:hover {
+  color: var(--research-blue);
+  text-decoration-color: currentColor;
+}
+
+.post-body .portfolio-about .portfolio-about-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
+  font-size: .875rem;
+  gap: 1.125rem;
+  justify-content: flex-start;
+  margin-top: 1.75rem;
 }
 
 .portfolio-article-next {
@@ -653,27 +608,6 @@ header.header > .site-nav {
   .portfolio-footer-separator {
     display: none;
   }
-
-  .portfolio-about-page .main-inner {
-    padding-bottom: 60px;
-    padding-top: 48px;
-    width: calc(100% - 44px);
-  }
-
-  .portfolio-about-identity h1 {
-    font-size: 44px;
-    margin-bottom: 45px;
-  }
-
-  .portfolio-about-grid {
-    display: block;
-    padding-top: 28px;
-  }
-
-  .portfolio-about-lead {
-    font-size: 18px;
-    margin-bottom: 48px;
-  }
 }
 
 @media (max-width: 430px) {
@@ -774,19 +708,6 @@ header.header > .site-nav {
 
 .portfolio-writing-row:hover .portfolio-writing-deck {
   color: var(--portfolio-blue);
-}
-
-.portfolio-about-links {
-  list-style: none;
-  padding-left: 0 !important;
-}
-
-.portfolio-about-links li {
-  margin-bottom: 8px;
-}
-
-.portfolio-about-links a {
-  border-bottom: 1px solid var(--portfolio-rule);
 }
 
 body:not(.portfolio-home-page):not(.portfolio-about-page) .main-inner {
