@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/tera-favicon-16.png">
   <link rel="manifest" href="/images/site.webmanifest">
 
-<link rel="stylesheet" href="/css/main.css?v=20270102140709">
+<link rel="stylesheet" href="/css/main.css?v=20270102141224">
 
 
 
@@ -23,8 +23,8 @@
 <meta property="og:site_name" content="Lei Deng">
 <meta property="og:description" content="Tools, data experiments, and empirical research.">
 <meta property="og:locale" content="zh_CN">
-<meta property="article:published_time" content="2027-01-02T14:07:01.899Z">
-<meta property="article:modified_time" content="2027-01-02T14:07:01.899Z">
+<meta property="article:published_time" content="2027-01-02T14:12:12.867Z">
+<meta property="article:modified_time" content="2027-01-02T14:12:12.867Z">
 <meta property="article:author" content="Lei Deng">
 <meta property="article:tag" content="China">
 <meta property="article:tag" content="Japan">
@@ -226,123 +226,109 @@
       
       <div class="post-body">
           
-<script>document.body.classList.add('portfolio-collection-page');</script>
+<script>document.body.classList.add('portfolio-collection-page', 'portfolio-projects-page');</script>
 
-<div class="portfolio-collection">
-  <p class="portfolio-kicker">PROJECTS</p>
-  <h1>项目</h1>
-  <p class="portfolio-collection-intro">Tools, data experiments, and empirical research.</p>
+<section class="project-index-page" aria-labelledby="projects-heading">
+  <header class="project-index-header">
+    <h1 id="projects-heading">项目</h1>
+    <p class="project-index-intro">Tools, data experiments, and empirical research.</p>
+  </header>
 
-  <div class="project-showcase-container">
+  <div class="project-index-list">
 
-    <!-- Project 1: Tri-Master US (2027.01) -->
-    <article class="project-card">
-      <div class="project-card-meta">
-        <span class="project-status-dot is-live" aria-hidden="true"></span>
-        <span>Live · US Equities</span>
-        <time class="project-card-date" datetime="2027-01">2027.01</time>
-      </div>
-
-      <h2 class="project-card-title">
-        <a href="https://stock.fintech101.org/?lang=en" target="_blank" rel="noopener">Tri-Master US — S&amp;P 500 Fundamental &amp; Crowding Terminal</a>
-      </h2>
-
-      <p class="project-card-desc">
-        A minimalist research terminal covering all 503 S&amp;P 500 stocks around SEC EDGAR XBRL filings (rolling TTM), SBC-adjusted free cash flow, reverse-DCF growth hurdles, crowding percentiles, and a live 3-perspective AI committee debate.
-      </p>
-
-      <div class="project-card-actions">
-        <a href="https://stock.fintech101.org/?lang=en" target="_blank" rel="noopener" class="project-link-primary">
-          Open stock.fintech101.org <span class="project-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="https://github.com/terazadl/stock-fintech101" target="_blank" rel="noopener" class="project-link-secondary">
-          Product Page <span aria-hidden="true">↗</span>
-        </a>
+    <!-- 1. Tri-Master US (2027.01) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2027-01">2027.01</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://stock.fintech101.org/?lang=en" target="_blank" rel="noopener">
+              Tri-Master US<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-live" aria-hidden="true"></span>Live · US Equities</span>
+        </div>
+        <p class="project-index-desc">
+          Minimalist S&amp;P 500 fundamental &amp; crowding terminal built on SEC EDGAR XBRL (TTM) and FRED — SBC-adjusted FCF, reverse-DCF hurdles, and a live 3-lens AI debate.
+        </p>
+        <div class="project-index-links">
+          <a href="https://stock.fintech101.org/?lang=en" target="_blank" rel="noopener">stock.fintech101.org</a>
+          <a href="https://github.com/terazadl/stock-fintech101" target="_blank" rel="noopener">Product Page</a>
+        </div>
       </div>
     </article>
 
-    <!-- Project 2: Reader (2027.01) -->
-    <article class="project-card">
-      <div class="project-card-meta">
-        <span class="project-status-dot is-live" aria-hidden="true"></span>
-        <span>Open Source · macOS Desktop App</span>
-        <time class="project-card-date" datetime="2027-01">2027.01</time>
-      </div>
-
-      <h2 class="project-card-title">
-        <a href="https://github.com/terazadl/shuping-reader" target="_blank" rel="noopener">Reader — Local AI E-Book &amp; Audio Reader for macOS</a>
-      </h2>
-
-      <p class="project-card-desc">
-        A distraction-free macOS ebook reader (<code>shuping-reader</code>) supporting PDF, EPUB, MOBI, and AZW3 with multi-language Gemini TTS narration, offline voice annotations, shareable reading cards, and Obsidian integration.
-      </p>
-
-      <div class="project-card-actions">
-        <a href="https://github.com/terazadl/shuping-reader" target="_blank" rel="noopener" class="project-link-primary">
-          GitHub (MIT) <span aria-hidden="true">↗</span>
-        </a>
+    <!-- 2. Reader (2027.01) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2027-01">2027.01</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://github.com/terazadl/shuping-reader" target="_blank" rel="noopener">
+              Reader<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-live" aria-hidden="true"></span>Open Source · macOS</span>
+        </div>
+        <p class="project-index-desc">
+          Local macOS ebook reader supporting PDF, EPUB, MOBI, and AZW3 with multi-language Gemini TTS narration, offline voice annotations, reading cards, and Obsidian sync.
+        </p>
+        <div class="project-index-links">
+          <a href="https://github.com/terazadl/shuping-reader" target="_blank" rel="noopener">GitHub (MIT)</a>
+        </div>
       </div>
     </article>
 
-    <!-- Project 3: Polymarket Observatory (2026.09) -->
-    <article class="project-card">
-      <div class="project-card-meta">
-        <span class="project-status-dot is-live" aria-hidden="true"></span>
-        <span>Live · Web Data Tool</span>
-        <time class="project-card-date" datetime="2026-09">2026.09</time>
-      </div>
-
-      <h2 class="project-card-title">
-        <a href="https://radar.fintech101.org/" target="_blank" rel="noopener">Polymarket Observatory — Event Probability Tracker</a>
-      </h2>
-
-      <p class="project-card-desc">
-        A read-only prediction market observatory curating macro and financial events with live market-implied probabilities, daily shifts, and transparent resolution sources.
-      </p>
-
-      <div class="project-card-actions">
-        <a href="https://radar.fintech101.org/" target="_blank" rel="noopener" class="project-link-primary">
-          Open radar.fintech101.org <span class="project-link-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="/2026/08/building-polymarket-observatory-for-chinese-users/" class="project-link-secondary">
-          Build Notes (ZH)
-        </a>
+    <!-- 3. Polymarket Observatory (2026.09) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2026-09">2026.09</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://radar.fintech101.org/" target="_blank" rel="noopener">
+              Polymarket Observatory<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-live" aria-hidden="true"></span>Live · Web Tool</span>
+        </div>
+        <p class="project-index-desc">
+          Read-only prediction market tracker curating macro and financial events with live implied probabilities, daily shifts, and clear resolution sources.
+        </p>
+        <div class="project-index-links">
+          <a href="https://radar.fintech101.org/" target="_blank" rel="noopener">radar.fintech101.org</a>
+          <a href="/2026/08/building-polymarket-observatory-for-chinese-users/">Build Notes (ZH)</a>
+        </div>
       </div>
     </article>
 
-    <!-- Project 4: Bitcoin Risk Research (2026.08) -->
-    <article class="project-card">
-      <div class="project-card-meta">
-        <span class="project-status-dot is-active" aria-hidden="true"></span>
-        <span>Research · Quant &amp; Empirical Finance</span>
-        <time class="project-card-date" datetime="2026-08">2026.08</time>
-      </div>
-
-      <h2 class="project-card-title">
-        <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener">Bitcoin Risk Research — Factor Fingerprints &amp; Safe-Haven Attribution</a>
-      </h2>
-
-      <p class="project-card-desc">
-        An empirical study across three reproducible Jupyter notebooks testing Bitcoin's rolling equity co-movement, inflation sensitivity, and safe-haven claims under macro liquidity tightening and geopolitical shocks.
-      </p>
-
-      <div class="project-card-actions">
-        <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener" class="project-link-primary">
-          GitHub (Notebooks &amp; Data) <span aria-hidden="true">↗</span>
-        </a>
+    <!-- 4. Bitcoin Risk Research (2026.08) -->
+    <article class="project-index-row">
+      <time class="project-index-date" datetime="2026-08">2026.08</time>
+      <div class="project-index-body">
+        <div class="project-index-head">
+          <h2 class="project-index-title">
+            <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener">
+              Bitcoin Risk Research<span class="project-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </h2>
+          <span class="project-index-tag"><span class="project-index-dot is-research" aria-hidden="true"></span>Research · Quant</span>
+        </div>
+        <p class="project-index-desc">
+          Three reproducible Jupyter notebooks testing Bitcoin's rolling equity co-movement, inflation sensitivity, and safe-haven claims across liquidity tightening and geopolitical shocks.
+        </p>
+        <div class="project-index-links">
+          <a href="https://github.com/terazadl/btc-risk-research" target="_blank" rel="noopener">Notebooks &amp; Data</a>
+        </div>
       </div>
     </article>
-
-    <!-- Quiet footer link -->
-    <div class="project-github-box">
-      <span class="project-github-note">More scripts &amp; experiments</span>
-      <a href="https://github.com/terazadl" target="_blank" rel="noopener" class="project-link-secondary">
-        github.com/terazadl <span aria-hidden="true">↗</span>
-      </a>
-    </div>
 
   </div>
-</div>
+
+  <footer class="project-index-foot">
+    <span>More scripts &amp; experiments on</span>
+    <a href="https://github.com/terazadl" target="_blank" rel="noopener">github.com/terazadl ↗</a>
+  </footer>
+</section>
 
       </div>
       
@@ -388,7 +374,7 @@
 <noscript>
   <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
 </noscript>
-<script src="/js/content-index.js?v=20270102140709"></script>
+<script src="/js/content-index.js?v=20270102141224"></script>
 <script>
   (() => {
     const contentIndex = window.__SITE_CONTENT_INDEX__ || { entries: [], groups: [] };
