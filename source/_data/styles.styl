@@ -2414,6 +2414,428 @@ body.portfolio-collection-page ul.breadcrumb {
   color: #3a5a6b;
 }
 
+:root {
+  --research-paper: #f5f1e8;
+  --research-ink: #1d1c18;
+  --research-muted: #706a60;
+  --research-line: #a8a092;
+  --research-surface: #eeeae2;
+  --research-surface-hover: #fbf9f5;
+  --research-blue: #2f55d4;
+  --research-blue-hover: #2144bd;
+  --research-reading-serif: var(--research-serif);
+  --research-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --portfolio-paper: var(--research-paper);
+  --portfolio-ink: var(--research-ink);
+  --portfolio-muted: var(--research-muted);
+  --portfolio-rule: var(--research-line);
+  --portfolio-blue: var(--research-blue);
+  --portfolio-blue-dark: var(--research-blue-hover);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --research-paper: #100F0F;
+  --research-ink: #CECDC3;
+  --research-muted: #878580;
+  --research-line: #343331;
+  --research-surface: #1C1B1A;
+  --research-surface-hover: #242321;
+  --research-blue: #4385BE;
+  --research-blue-hover: #66A0D2;
+  --portfolio-paper: var(--research-paper);
+  --portfolio-ink: var(--research-ink);
+  --portfolio-muted: var(--research-muted);
+  --portfolio-rule: var(--research-line);
+  --portfolio-blue: var(--research-blue);
+  --portfolio-blue-dark: var(--research-blue-hover);
+}
+
+body {
+  background: var(--research-paper);
+  color: var(--research-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Sticky frosted header */
+header.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(245, 241, 232, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-theme="dark"] header.header {
+  background: rgba(16, 15, 15, 0.86);
+}
+
+.research-site-header {
+  min-height: 76px;
+}
+
+.research-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Three-state theme switcher */
+.research-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9999px;
+  background: var(--research-surface);
+  border: 1px solid var(--research-line);
+}
+
+.research-theme-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--research-muted);
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.research-theme-switch button:hover {
+  color: var(--research-ink);
+}
+
+.research-theme-switch button.is-active {
+  background: var(--research-paper);
+  color: var(--research-ink);
+  box-shadow: 0 1px 3px rgba(16, 15, 15, 0.14);
+}
+
+html[data-theme="dark"] .research-theme-switch button.is-active {
+  background: #282726;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+/* Reading typography & focused measure on article pages */
+body:not(.portfolio-home-page):not(.portfolio-about-page):not(.portfolio-collection-page):not(.portfolio-essays-page) .main-inner {
+  max-width: 44rem;
+}
+
+body:not(.portfolio-home-page):not(.portfolio-about-page) .post-body {
+  color: var(--research-ink);
+  font-family: var(--research-reading-serif);
+  font-size: 1.125rem;
+  line-height: 1.88;
+}
+
+.research-latest-meta time,
+.weekly-brief-date,
+.post-meta time {
+  font-family: var(--research-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark mode surface & text adjustments */
+html[data-theme="dark"] .weekly-brief-card,
+html[data-theme="dark"] .research-topic-card,
+html[data-theme="dark"] .weekly-brief-link-row a,
+html[data-theme="dark"] .weekly-viz-bar {
+  background: var(--research-surface);
+  border-color: var(--research-line);
+}
+
+html[data-theme="dark"] .weekly-brief-card:hover,
+html[data-theme="dark"] .research-topic-card:hover,
+html[data-theme="dark"] .weekly-brief-link-row a:hover {
+  background: var(--research-surface-hover);
+}
+
+html[data-theme="dark"] .research-cat-pill {
+  background: var(--research-surface);
+  color: var(--research-ink);
+  border: 1px solid var(--research-line);
+}
+
+html[data-theme="dark"] .post-body blockquote,
+html[data-theme="dark"] .post-body .abstract,
+html[data-theme="dark"] .abstract {
+  background: var(--research-surface);
+  border-left-color: var(--research-blue);
+  color: var(--research-ink);
+}
+
+
+header.header {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.375rem;
+}
+
+.research-brand-divider,
+.research-brand-field,
+.research-github-link,
+.research-language-label {
+  display: none !important;
+}
+
+.research-brand-name {
+  font-size: 1.35rem;
+}
+
+.research-desktop-nav {
+  gap: 1.5rem;
+  margin-left: 2rem;
+}
+
+html[data-theme="dark"] .post-body pre,
+html[data-theme="dark"] .post-body code {
+  background: var(--research-surface);
+  color: var(--research-ink);
+}
+
+html[data-theme="dark"] .research-mobile-nav {
+  background: var(--research-paper);
+  border-color: var(--research-line);
+}
+
+html[data-theme="dark"] .research-menu-button span {
+  background: var(--research-ink);
+}
+
+body.portfolio-projects-page .main-inner {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 46rem !important;
+  padding: 2rem 1.375rem 5rem !important;
+  width: 100% !important;
+}
+
+body.portfolio-projects-page .post-block,
+body.portfolio-projects-page .post-body {
+  background: transparent;
+  box-shadow: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+.project-index-header {
+  margin-bottom: 1.75rem;
+}
+
+body.portfolio-projects-page .post-body .project-index-header h1 {
+  border: 0 !important;
+  color: var(--research-ink);
+  font-family: var(--research-reading-serif);
+  font-size: clamp(1.75rem, 4vw, 2.15rem) !important;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+body.portfolio-projects-page .post-body .project-index-intro {
+  color: var(--research-muted);
+  font-family: var(--research-sans);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin: 0.5rem 0 0 !important;
+  text-align: left !important;
+}
+
+.project-index-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.project-index-row {
+  align-items: baseline;
+  border-radius: 8px;
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  margin: 0 -0.75rem;
+  padding: 1.05rem 0.75rem;
+  transition: background-color 0.16s ease;
+}
+
+.project-index-row:hover {
+  background: var(--research-surface-hover);
+}
+
+.project-index-date {
+  color: var(--research-muted);
+  font-family: var(--research-mono);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.6;
+  opacity: 0.82;
+  white-space: nowrap;
+}
+
+.project-index-body {
+  min-width: 0;
+}
+
+.project-index-head {
+  align-items: baseline;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.75rem;
+  justify-content: flex-start !important;
+  text-align: left !important;
+  width: 100%;
+}
+
+body.portfolio-projects-page .post-body h2.project-index-title {
+  border: 0 !important;
+  color: var(--research-ink);
+  display: inline-block !important;
+  font-family: var(--research-reading-serif);
+  font-size: 1.125rem !important;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.45 !important;
+  margin: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+  text-align: left !important;
+  width: auto !important;
+}
+
+body.portfolio-projects-page .post-body h2.project-index-title a {
+  align-items: baseline;
+  border: 0 !important;
+  color: var(--research-ink) !important;
+  display: inline-flex;
+  gap: 0.28rem;
+  text-decoration: none !important;
+  transition: color 0.16s ease;
+}
+
+body.portfolio-projects-page .post-body h2.project-index-title a:hover {
+  color: var(--research-blue) !important;
+}
+
+.project-index-arrow {
+  color: var(--research-muted);
+  display: inline-block;
+  font-family: var(--research-sans);
+  font-size: 0.82em;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+body.portfolio-projects-page .post-body h2.project-index-title a:hover .project-index-arrow {
+  color: var(--research-blue);
+  transform: translate(2px, -2px);
+}
+
+.project-index-tag {
+  align-items: center;
+  color: var(--research-muted);
+  display: inline-flex;
+  font-family: var(--research-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  gap: 0.38rem;
+  opacity: 0.82;
+}
+
+.project-index-dot {
+  border-radius: 50%;
+  display: inline-block;
+  height: 5px;
+  width: 5px;
+}
+
+.project-index-dot.is-live {
+  background: #237a43;
+}
+
+.project-index-dot.is-research {
+  background: var(--research-blue);
+}
+
+body.portfolio-projects-page .post-body p.project-index-desc {
+  color: var(--research-muted);
+  font-family: var(--research-sans);
+  font-size: 0.9rem !important;
+  letter-spacing: 0 !important;
+  line-height: 1.65 !important;
+  margin: 0.32rem 0 0 !important;
+  text-align: left !important;
+}
+
+.project-index-links {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  justify-content: flex-start !important;
+  margin-top: 0.45rem;
+}
+
+body.portfolio-projects-page .post-body .project-index-links a {
+  border-bottom: 1px solid transparent !important;
+  color: var(--research-muted) !important;
+  font-family: var(--research-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+body.portfolio-projects-page .post-body .project-index-links a:hover {
+  border-bottom-color: var(--research-blue) !important;
+  color: var(--research-blue) !important;
+}
+
+.project-index-foot {
+  align-items: baseline;
+  border-top: 1px solid var(--research-line);
+  color: var(--research-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--research-sans);
+  font-size: 0.8125rem;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+}
+
+body.portfolio-projects-page .post-body .project-index-foot a {
+  border: 0 !important;
+  color: var(--research-ink) !important;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: color 0.16s ease;
+}
+
+body.portfolio-projects-page .post-body .project-index-foot a:hover {
+  color: var(--research-blue) !important;
+}
+
+@media (max-width: 640px) {
+  .project-index-row {
+    gap: 0.2rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0 -0.5rem;
+    padding: 0.95rem 0.5rem;
+  }
+}
+
 .research-latest-language-links {
   display: flex;
   gap: 5px;
