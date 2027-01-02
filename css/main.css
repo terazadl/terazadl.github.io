@@ -1221,7 +1221,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #2de43b;
+  background: #c6018a;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -6735,20 +6735,37 @@ body.portfolio-collection-page ul.breadcrumb {
 .project-showcase-container {
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  max-width: 800px;
+  gap: 0;
+  margin-top: 12px;
+  max-width: 680px;
 }
 .project-card {
-  background: rgba(255,255,255,0.6);
-  border: 1px solid rgba(155,149,137,0.4);
-  border-radius: 12px;
-  padding: 28px 32px;
-  transition: all 0.25s ease;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(29,28,24,0.09);
+  border-radius: 0;
+  padding: 36px 0;
+  transition: border-color 0.25s ease;
+}
+.project-card:first-child {
+  padding-top: 24px;
 }
 .project-card:hover {
-  background: rgba(255,255,255,0.85);
-  border-color: var(--portfolio-blue);
-  box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+  background: transparent;
+  border-bottom-color: rgba(29,28,24,0.2);
+  box-shadow: none;
+}
+.project-card-meta {
+  align-items: center;
+  color: var(--portfolio-muted);
+  display: flex;
+  font-family: var(--research-sans);
+  font-size: 11px;
+  font-weight: 600;
+  gap: 8px;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
 }
 .project-card-header {
   display: flex;
@@ -6789,16 +6806,19 @@ body.portfolio-collection-page ul.breadcrumb {
 .project-status-dot {
   border-radius: 50%;
   display: inline-block;
+  flex-shrink: 0;
   height: 6px;
   width: 6px;
 }
+.project-status-dot.is-live,
 .project-status-pill.is-live .project-status-dot {
-  background: #1b6c1b;
-  box-shadow: 0 0 0 2px rgba(27,108,27,0.2);
+  background: #237a43;
+  box-shadow: 0 0 0 3px rgba(35,122,67,0.12);
 }
+.project-status-dot.is-active,
 .project-status-pill.is-active .project-status-dot {
   background: var(--portfolio-blue);
-  box-shadow: 0 0 0 2px rgba(47,85,212,0.2);
+  box-shadow: 0 0 0 3px rgba(47,85,212,0.12);
 }
 .project-status-pill.is-framework .project-status-dot {
   background: var(--portfolio-ink);
@@ -6814,12 +6834,14 @@ body.portfolio-collection-page ul.breadcrumb {
 .project-card-title {
   color: var(--portfolio-ink);
   font-family: "Songti SC", STSong, SimSun, Georgia, serif;
-  font-size: 22px;
+  font-size: 23px;
   font-weight: 600;
-  line-height: 1.35;
-  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin: 0 0 14px;
 }
 .project-card-title a {
+  color: inherit;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -6829,9 +6851,16 @@ body.portfolio-collection-page ul.breadcrumb {
 .project-card-desc {
   color: var(--portfolio-muted);
   font-family: "Songti SC", STSong, SimSun, Georgia, serif;
-  font-size: 15px;
-  line-height: 1.7;
-  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.82;
+  margin: 0 0 20px;
+  max-width: 60ch;
+}
+.project-card-desc code {
+  background: rgba(29,28,24,0.05);
+  border-radius: 4px;
+  font-size: 0.88em;
+  padding: 1px 5px;
 }
 /* Embedded Micro Live Bar inside Project Card */
 .project-preview-bar {
@@ -6890,14 +6919,49 @@ body.portfolio-collection-page ul.breadcrumb {
   height: auto;
 }
 .project-card-actions {
-  display: flex;
   align-items: center;
+  border-top: none;
+  display: flex;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(155,149,137,0.3);
+  gap: 22px;
+  padding-top: 2px;
+}
+.project-link-primary {
+  align-items: center;
+  color: var(--portfolio-ink);
+  display: inline-flex;
+  font-family: var(--research-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  gap: 5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.project-link-primary:hover {
+  color: var(--portfolio-blue);
+}
+.project-link-arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.project-link-primary:hover .project-link-arrow {
+  transform: translateX(3px);
+}
+.project-link-secondary {
+  align-items: center;
+  color: var(--portfolio-muted);
+  display: inline-flex;
+  font-family: var(--research-sans);
+  font-size: 13px;
+  font-weight: 500;
+  gap: 4px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.project-link-secondary:hover {
+  color: var(--portfolio-blue);
 }
 .project-btn-primary {
   align-items: center;
@@ -7008,18 +7072,23 @@ body.portfolio-collection-page ul.breadcrumb {
 }
 .project-github-box {
   align-items: center;
-  background: var(--weekly-card-bg, #fff);
-  border: 1px solid var(--weekly-card-border, rgba(29,28,24,0.08));
-  border-radius: 8px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   display: flex;
-  justify-content: space-between;
-  margin-top: 28px;
-  padding: 22px 26px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 16px;
-  box-shadow: 0 2px 8px rgba(29,28,24,0.03);
+  justify-content: space-between;
+  margin-top: 32px;
+  padding: 4px 0 8px;
+}
+.project-github-note {
+  color: var(--portfolio-muted);
+  font-family: var(--research-sans);
+  font-size: 13px;
 }
 @media (max-width: 768px) {
   .project-stats-strip {
@@ -7027,7 +7096,10 @@ body.portfolio-collection-page ul.breadcrumb {
     gap: 10px;
   }
   .project-card {
-    padding: 20px 18px;
+    padding: 28px 0;
+  }
+  .project-card-title {
+    font-size: 20px;
   }
   .project-preview-chips {
     grid-template-columns: 1fr;
