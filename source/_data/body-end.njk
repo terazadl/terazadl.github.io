@@ -69,13 +69,7 @@
         radarChartPrevious: "前值",
         radarChartActual: "本期",
         radarChartSource: "F12 哑铃对比 · 日本总务省统计局 · 2026年8月",
-        about: {
-          pageTitle: "关于我",
-          aboutWorksTitle: "代表作品",
-          aboutWorkOne: "换个时钟：三十岁以后，我重新学日语",
-          aboutWorkTwo: "Polymarket观测站：从概率到可审计读数",
-          aboutWorkThree: "百分之九十八为什么输给百分之八十三"
-        },
+        about: { pageTitle: "关于我" },
         categoryLabels
       },
       EN: {
@@ -127,13 +121,7 @@
         radarChartPrevious: "Previous",
         radarChartActual: "Current",
         radarChartSource: "F12 Dumbbell Queue · Statistics Bureau of Japan · August 2026",
-        about: {
-          pageTitle: "About",
-          aboutWorksTitle: "Selected writing",
-          aboutWorkOne: "Changing Clocks: Relearning Japanese After Thirty",
-          aboutWorkTwo: "Polymarket Observatory: From probabilities to auditable readings",
-          aboutWorkThree: "Why 98 percent loses to 83 percent"
-        },
+        about: { pageTitle: "About" },
         categoryLabels: { "Money & Markets": "Money & Markets", "AI & Industry": "AI & Industry", Japan: "Japan", "书评": "Book Reviews", "生活观察": "Life Notes" }
       },
       JA: {
@@ -185,13 +173,7 @@
         radarChartPrevious: "前回",
         radarChartActual: "今回",
         radarChartSource: "F12 Dumbbell Queue · 総務省統計局 · 2026年8月",
-        about: {
-          pageTitle: "プロフィール",
-          aboutWorksTitle: "主な記事",
-          aboutWorkOne: "時計を変える：三十歳を過ぎてから日本語を学び直す",
-          aboutWorkTwo: "Polymarket観測站：確率から監査可能な数値へ",
-          aboutWorkThree: "なぜ98％は83％に負けるのか"
-        },
+        about: { pageTitle: "プロフィール" },
         categoryLabels: { "Money & Markets": "金融と市場", "AI & Industry": "AIと産業", Japan: "日本", "书评": "書評", "生活观察": "生活メモ" }
       }
     };
@@ -254,10 +236,6 @@
     });
     if (isAboutPage && copy.about) {
       document.title = copy.about.pageTitle + " — Lei Deng";
-      document.querySelectorAll("[data-site-i18n]").forEach(node => {
-        const value = copy.about[node.dataset.siteI18n];
-        if (value) node.textContent = value;
-      });
     }
     // Keep the homepage observatory label honest even when the daily radar
     // snapshot is refreshed independently of the Hexo source branch. The
