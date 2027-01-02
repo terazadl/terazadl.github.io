@@ -1221,7 +1221,7 @@ pre code {
   vertical-align: middle;
 }
 .links-of-author a::before {
-  background: #c6018a;
+  background: #fffa5c;
   display: inline-block;
   margin-right: 3px;
   transform: translateY(-2px);
@@ -6766,6 +6766,13 @@ body.portfolio-collection-page ul.breadcrumb {
   letter-spacing: 0.08em;
   margin-bottom: 12px;
   text-transform: uppercase;
+}
+.project-card-date {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  margin-left: auto;
+  opacity: 0.72;
 }
 .project-card-header {
   display: flex;
